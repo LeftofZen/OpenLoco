@@ -3170,7 +3170,7 @@ namespace OpenLoco::Ui::Windows::Construction::Construction
         auto& cState = getConstructionState();
         if (!cState.constructionHover)
         {
-            tr.drawStringCentred(Point(x, y), Colour::black, StringIds::build_this);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::build_this , { .align = Gfx::TextAlign::centre });
         }
 
         y += 11;
@@ -3179,13 +3179,13 @@ namespace OpenLoco::Ui::Windows::Construction::Construction
         {
             FormatArguments args{};
             args.push<uint32_t>(cState.trackCost);
-            tr.drawStringCentred(Point(x, y), Colour::black, StringIds::build_cost, args);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::centre });
         }
         else if (cState.roadCost != GameCommands::kFailure && cState.roadCost != 0)
         {
             FormatArguments args{};
             args.push<uint32_t>(cState.roadCost);
-            tr.drawStringCentred(Point(x, y), Colour::black, StringIds::build_cost, args);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::centre });
         }
     }
 

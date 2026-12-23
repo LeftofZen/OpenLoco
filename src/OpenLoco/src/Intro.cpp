@@ -217,13 +217,13 @@ namespace OpenLoco::Intro
 
         const auto pos = Ui::Point(Ui::width() / 2, Ui::height() / 2);
 
-        tr.drawStringCentredWrapped(pos + Ui::Point(0, -80), Ui::width(), Colour::black, StringIds::intro_notice_0);
-        tr.drawStringCentredWrapped(pos, Ui::width(), Colour::black, StringIds::intro_notice_1);
+        tr.drawString(pos + Ui::Point(0, -80), Colour::black,  StringIds::intro_notice_0 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = Ui::width() });
+        tr.drawString(pos, Colour::black,  StringIds::intro_notice_1 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = Ui::width() });
 
         auto noticePos = pos + Ui::Point(0, 80);
         for (auto& noticeId : kIntroNoticeStrings)
         {
-            tr.drawStringCentred(noticePos, Colour::black, noticeId);
+            tr.drawString(noticePos, Colour::black,  noticeId , { .align = Gfx::TextAlign::centre });
             noticePos += Ui::Point(0, 10);
         }
     }

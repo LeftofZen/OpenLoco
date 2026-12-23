@@ -294,7 +294,7 @@ namespace OpenLoco::Ui::Windows::CompanyFaceSelection
             *str++ = ControlCodes::windowColour2;
             strcpy(str, ObjectManager::getObjectInIndex(self.rowHover)._name.c_str());
 
-            tr.drawStringCentredClipped(Point(x, y), width, Colour::black, StringIds::buffer_2039);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::buffer_2039 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
 
         // There was code for displaying competitor stats if window opened with none
@@ -343,7 +343,7 @@ namespace OpenLoco::Ui::Windows::CompanyFaceSelection
                 stringColour = self.getColour(WindowColour::secondary).opaque().inset();
             }
 
-            tr.drawString(Point(0, y - 1), stringColour, const_cast<char*>(name.c_str()));
+            tr.drawString(Point(0, y - 1), stringColour, name);
 
             index++;
         }

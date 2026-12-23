@@ -109,14 +109,17 @@ namespace OpenLoco::Ui::Windows::Error
         if (buffer != &_errorText[0])
         {
             // How wide is the error string?
-            uint16_t strWidth = Gfx::TextRenderer::getStringWidthNewLined(Gfx::Font::medium_bold, &_errorText[0]);
+            uint16_t strWidth = Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  &_errorText[0] , { .mode = Gfx::TextMeasureMode::newLinedWidth }).maxWidth;
             strWidth = std::clamp<uint16_t>(strWidth, kMinWidth, kMaxWidth);
 
             // How many linebreaks?
             {
-                uint16_t breakLineCount = 0;
-                std::tie(strWidth, breakLineCount) = Gfx::TextRenderer::wrapString(Gfx::Font::medium_bold, &_errorText[0], strWidth + kPadding);
-                _linebreakCount = breakLineCount;
+                const auto metrics = Gfx::TextRenderer::measureString(
+                    Gfx::Font::medium_bold,
+                     &_errorText[0] ,
+                    { .mode = Gfx::TextMeasureMode::wrap, .width = static_cast<int16_t>(strWidth + kPadding) });
+                strWidth = metrics.maxWidth;
+                _linebreakCount = metrics.lineCount - 1;
             }
 
             // Calculate window dimensions
@@ -206,7 +209,7 @@ namespace OpenLoco::Ui::Windows::Error
                 uint16_t xPos = self.width / 2;
                 uint16_t yPos = kPadding;
 
-                tr.drawStringCentredRaw(Point(xPos, yPos), _linebreakCount, colour, &_errorText[0]);
+                tr.drawString(Point(xPos, yPos), colour,  &_errorText[0] , { .align = Gfx::TextAlign::centre, .preWrapped = true, .lineCount = _linebreakCount + 1 });
             }
             else
             {
@@ -228,7 +231,7 @@ namespace OpenLoco::Ui::Windows::Error
                 }
 
                 auto point = Point((self.width - kCompetitorSize) / 2 + kCompetitorSize + kPadding, 20);
-                tr.drawStringCentredRaw(point, _linebreakCount, colour, &_errorText[0]);
+                tr.drawString(point, colour,  &_errorText[0] , { .align = Gfx::TextAlign::centre, .preWrapped = true, .lineCount = _linebreakCount + 1 });
             }
         }
 

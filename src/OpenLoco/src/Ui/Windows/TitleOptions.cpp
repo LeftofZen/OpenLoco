@@ -64,7 +64,7 @@ namespace OpenLoco::Ui::Windows::TitleOptions
         auto args = FormatArguments{ argsBuf };
         args.push(StringIds::options);
 
-        tr.drawStringCentredWrapped(origin, window.width, Colour::white, StringIds::outlined_wcolour2_stringid, args);
+        tr.drawString(origin, Colour::white,  StringIds::outlined_wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = window.width });
     }
 
     static void onMouseUp([[maybe_unused]] Window& window, [[maybe_unused]] WidgetIndex_t widgetIndex, const WidgetId id)

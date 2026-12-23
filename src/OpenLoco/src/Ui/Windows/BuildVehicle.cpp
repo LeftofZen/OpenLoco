@@ -1434,7 +1434,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
         args.push(StringIds::buffer_2039);
 
         Ui::Point position = { inputSession.xOffset, 1 };
-        tr.drawStringLeft(position, Colour::black, StringIds::black_stringid, args);
+        tr.drawString(position, Colour::black,  StringIds::black_stringid, args );
 
         // Draw search box cursor, blinking
         if (Input::isFocused(self.type, self.number, widx::searchBox) && (inputSession.cursorFrame % 32) < 16)
@@ -1442,7 +1442,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
             // We draw the string again to figure out where the cursor should go; position.x will be adjusted
             textBuffer[inputSession.cursorPosition] = '\0';
             position = { inputSession.xOffset, 1 };
-            position = tr.drawStringLeft(position, Colour::black, StringIds::black_stringid, args);
+            position = tr.drawString(position, Colour::black,  StringIds::black_stringid, args );
             drawingCtx.fillRect(position.x, position.y, position.x, position.y + 9, Colours::getShade(self.getColour(WindowColour::secondary).c(), 9), Gfx::RectFlags::none);
         }
 
@@ -1475,7 +1475,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
             }
 
             auto point = Point(2, self.height - 13);
-            tr.drawStringLeftClipped(point, self.width - 186, Colour::black, bottomLeftMessage, args);
+            tr.drawString(point, Colour::black,  bottomLeftMessage, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 186 });
         }
 
         if (_cargoSupportedFilter != 0xFF && _cargoSupportedFilter != 0xFE)
@@ -1489,7 +1489,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
 
             auto& widget = self.widgets[widx::cargoLabel];
             auto point = Point(widget.left + 2, widget.top);
-            tr.drawStringLeftClipped(point, widget.width() - 15, Colour::black, StringIds::wcolour2_stringid, args);
+            tr.drawString(point, Colour::black,  StringIds::wcolour2_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = widget.width() - 15 });
         }
 
         if (self.rowHover == -1)
@@ -1615,7 +1615,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
 
         auto x = self.widgets[widx::scrollview_vehicle_selection].right + 2;
         auto y = self.widgets[widx::scrollview_vehicle_preview].bottom + 2;
-        tr.drawStringLeftWrapped(Point(x, y), 180, Colour::black, StringIds::buffer_1250);
+        tr.drawString(Point(x, y), Colour::black,  StringIds::buffer_1250 , { .wrap = Gfx::TextWrapMode::wrap, .width = 180 });
     }
 
     // 0x4C3307
@@ -1648,7 +1648,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
                     auto widget = window.widgets[widx::scrollview_vehicle_selection];
                     auto width = widget.right - widget.left - 17;
                     auto point = Point(3, (window.rowHeight - 10) / 2);
-                    tr.drawStringLeftWrapped(point, width, Colour::black, defaultMessage, args);
+                    tr.drawString(point, Colour::black,  defaultMessage, args , { .wrap = Gfx::TextWrapMode::wrap, .width = width });
                 }
                 else
                 {
@@ -1710,7 +1710,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
                         half = (window.rowHeight - 10) / 2;
 
                         auto point = Point(x + 3, y + half);
-                        tr.drawStringLeft(point, Colour::black, colouredString, args);
+                        tr.drawString(point, Colour::black,  colouredString, args );
                     }
                 }
                 break;
@@ -1748,7 +1748,7 @@ namespace OpenLoco::Ui::Windows::BuildVehicle
                 FormatArguments args{};
                 args.push(StringIds::buffer_1250);
 
-                tr.drawStringCentredClipped(Point(89, 52), 177, Colour::darkOrange, StringIds::wcolour2_stringid, args);
+                tr.drawString(Point(89, 52), Colour::darkOrange,  StringIds::wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = 177 });
                 break;
             }
         }

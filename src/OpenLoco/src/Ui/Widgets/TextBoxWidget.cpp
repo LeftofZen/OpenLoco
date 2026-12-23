@@ -26,7 +26,7 @@ namespace OpenLoco::Ui::Widgets
 
         auto tr = Gfx::TextRenderer(drawingCtx);
         auto formatArgs = FormatArgumentsView(widget.textArgs);
-        tr.drawStringLeftClipped(Point{ 1, 1 }, size.width - 2, colour, widget.text, formatArgs);
+        tr.drawString(Point{ 1, 1 }, colour,  widget.text, formatArgs , { .wrap = Gfx::TextWrapMode::clip, .width = size.width - 2 });
     }
 
     // 0x4CB29C

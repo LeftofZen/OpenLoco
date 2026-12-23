@@ -477,7 +477,7 @@ namespace OpenLoco::Ui::Windows::StationList
                 args.push<uint16_t>(getTransportIconsFromStationFlags(station->flags));
 
                 auto point = Point(0, yPos);
-                tr.drawStringLeftClipped(point, 198, Colour::black, text_colour_id, args);
+                tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 198 });
             }
 
             char* buffer = StringManager::getBufferString(StringIds::buffer_1250);
@@ -489,7 +489,7 @@ namespace OpenLoco::Ui::Windows::StationList
                 args.push(StringIds::buffer_1250);
 
                 auto point = Point(200, yPos);
-                tr.drawStringLeftClipped(point, 198, Colour::black, text_colour_id, args);
+                tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 198 });
             }
 
             // Total units waiting.
@@ -505,7 +505,7 @@ namespace OpenLoco::Ui::Windows::StationList
                 args.push<uint32_t>(totalUnits);
 
                 auto point = Point(400, yPos);
-                tr.drawStringLeftClipped(point, 88, Colour::black, text_colour_id, args);
+                tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 88 });
             }
 
             // And, finally, what goods the station accepts.
@@ -534,7 +534,7 @@ namespace OpenLoco::Ui::Windows::StationList
                 args.push(StringIds::buffer_1250);
 
                 auto point = Point(490, yPos);
-                tr.drawStringLeftClipped(point, 118, Colour::black, text_colour_id, args);
+                tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 118 });
             }
 
             yPos += kRowHeight;

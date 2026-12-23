@@ -460,7 +460,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                     args.push(company->name);
 
                     auto point = Point(0, yBottom - 1);
-                    tr.drawStringLeftClipped(point, 173, Colour::black, stringId, args);
+                    tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 173 });
                 }
 
                 {
@@ -471,7 +471,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                     args.push(ownerStatus);
 
                     auto point = Point(175, yBottom + 7);
-                    tr.drawStringLeftClipped(point, 208, Colour::black, stringId, args);
+                    tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 208 });
                 }
 
                 auto performanceStringId = StringIds::performance_index;
@@ -493,7 +493,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                     formatPerformanceIndex(company->performanceIndex, args);
 
                     auto point = Point(385, yBottom - 1);
-                    tr.drawStringLeftClipped(point, 143, Colour::black, stringId, args);
+                    tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 143 });
                 }
 
                 {
@@ -503,7 +503,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                     args.push(company->companyValueHistory[0]);
 
                     auto point = Point(530, yBottom - 1);
-                    tr.drawStringLeftClipped(point, 98, Colour::black, stringId, args);
+                    tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 98 });
                 }
             }
         }
@@ -1053,7 +1053,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                 args.push(cargo->name);
 
                 auto point = Point(x + 6, y);
-                tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+                tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
                 y += 10;
                 cargoCount++;
@@ -1151,14 +1151,14 @@ namespace OpenLoco::Ui::Windows::CompanyList
                 args.push<uint16_t>(100);
                 args.push<uint16_t>(10);
 
-                tr.drawStringCentred(point, Colour::black, StringIds::cargo_deliver_graph_title, args);
+                tr.drawString(point, Colour::black,  StringIds::cargo_deliver_graph_title, args , { .align = Gfx::TextAlign::centre });
             }
 
             // X axis label ("Transit time")
             {
                 auto point = Point(canvasMidX, self.height - 13);
 
-                tr.drawStringCentred(point, Colour::black, StringIds::cargo_transit_time);
+                tr.drawString(point, Colour::black,  StringIds::cargo_transit_time , { .align = Gfx::TextAlign::centre });
             }
         }
 
@@ -1271,7 +1271,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                     };
 
                     auto point = Point(4, y);
-                    tr.drawStringLeft(point, Colour::black, string[i], args);
+                    tr.drawString(point, Colour::black,  string[i], args );
                 }
                 y += 11;
 
@@ -1296,7 +1296,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                     args.push<uint16_t>(0);
                     args.push(CompanyManager::getRecords().date[i]);
 
-                    tr.drawStringLeft(point, Colour::black, StringIds::record_date_achieved, args);
+                    tr.drawString(point, Colour::black,  StringIds::record_date_achieved, args );
                     y += 17;
                 }
 
@@ -1305,7 +1305,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
             if (!hasRecord)
             {
                 auto point = Point(4, y);
-                tr.drawStringLeft(point, Colour::black, StringIds::no_speedrecords_yet);
+                tr.drawString(point, Colour::black,  StringIds::no_speedrecords_yet );
             }
         }
 
@@ -1633,7 +1633,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                 {
                     auto& widget = self.widgets[widx::tab_values];
                     auto point = Point(widget.left + 28, widget.top + 14 + 1);
-                    tr.drawStringRight(point, Colour::black, StringIds::currency_symbol);
+                    tr.drawString(point, Colour::black,  StringIds::currency_symbol , { .align = Gfx::TextAlign::right });
                 }
             }
 
@@ -1649,7 +1649,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                 {
                     auto& widget = self.widgets[widx::tab_payment_rates];
                     auto point = Point(widget.left + 28, widget.top + 14 + 1);
-                    tr.drawStringRight(point, Colour::black, StringIds::currency_symbol);
+                    tr.drawString(point, Colour::black,  StringIds::currency_symbol , { .align = Gfx::TextAlign::right });
                 }
             }
 
@@ -1703,7 +1703,7 @@ namespace OpenLoco::Ui::Windows::CompanyList
                 args.push(company.name);
 
                 auto point = Point(x + 6, y);
-                tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+                tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
                 y += 10;
                 companyCount++;

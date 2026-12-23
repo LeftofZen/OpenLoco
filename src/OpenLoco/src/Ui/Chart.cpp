@@ -99,7 +99,7 @@ namespace OpenLoco::Ui
                 formatArgs.push(gs.xLabel);
                 formatArgs.push(xAxisLabelValue);
 
-                tr.drawStringCentred({ xPos, yPos }, Colour::black, StringIds::graph_label_format, formatArgs);
+                tr.drawString({ xPos, yPos }, Colour::black,  StringIds::graph_label_format, formatArgs , { .align = Gfx::TextAlign::centre });
             }
 
             xAxisLabelValue += gs.xAxisStepSize;
@@ -149,7 +149,7 @@ namespace OpenLoco::Ui
                 formatArgs.push(gs.yLabel);
                 formatArgs.push<currency48_t>(yAxisLabelValue);
 
-                tr.drawStringRight({ xPos, yPos }, Colour::black, StringIds::graph_label_format, formatArgs);
+                tr.drawString({ xPos, yPos }, Colour::black,  StringIds::graph_label_format, formatArgs , { .align = Gfx::TextAlign::right });
 
                 // Draw negative counterpart?
                 if ((gs.flags & GraphFlags::showNegativeValues) != GraphFlags::none)
@@ -160,7 +160,7 @@ namespace OpenLoco::Ui
                     formatArgs.push(gs.yLabel);
                     formatArgs.push<currency48_t>(-yAxisLabelValue);
 
-                    tr.drawStringRight({ xPos, yPos }, Colour::black, StringIds::graph_label_format, formatArgs);
+                    tr.drawString({ xPos, yPos }, Colour::black,  StringIds::graph_label_format, formatArgs , { .align = Gfx::TextAlign::right });
                 }
             }
 

@@ -682,7 +682,7 @@ namespace OpenLoco::Ui::Windows::LandscapeGeneration
                     FormatArguments args{};
                     args.push(landObject->name);
                     auto point = Point(24, yPos + 5);
-                    tr.drawStringLeftClipped(point, 121, Colour::black, StringIds::wcolour2_stringid, args);
+                    tr.drawString(point, Colour::black,  StringIds::wcolour2_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = 121 });
                 }
 
                 // Draw rectangle.
@@ -694,7 +694,7 @@ namespace OpenLoco::Ui::Windows::LandscapeGeneration
                     const StringId distributionId = landDistributionLabelIds[enumValue(Scenario::getOptions().landDistributionPatterns[i])];
                     args.push(distributionId);
                     auto point = Point(kLandDropdownLeft + 1, yPos + 5);
-                    tr.drawStringLeftClipped(point, kLandDropdownWidth - 3, Colour::black, StringIds::black_stringid, args);
+                    tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = kLandDropdownWidth - 3 });
                 }
 
                 // Draw rectangle (knob).
@@ -704,7 +704,7 @@ namespace OpenLoco::Ui::Windows::LandscapeGeneration
                 // Draw triangle (knob).
                 {
                     auto point = Point(kLandDropdownRight - 10, yPos + 6);
-                    tr.drawStringLeft(point, Colour::black, StringIds::dropdown);
+                    tr.drawString(point, Colour::black,  StringIds::dropdown );
                 }
 
                 yPos += kRowHeight;

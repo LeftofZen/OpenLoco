@@ -459,7 +459,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
                     args.push(industry->town);
 
                     auto point = Point(0, yPos);
-                    tr.drawStringLeftClipped(point, 198, Colour::black, text_colour_id, args);
+                    tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 198 });
                 }
                 // Industry Status
                 {
@@ -470,7 +470,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
                     args.push(StringIds::buffer_1250);
 
                     auto point = Point(200, yPos);
-                    tr.drawStringLeftClipped(point, 238, Colour::black, text_colour_id, args);
+                    tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 238 });
                 }
                 if (industry->canProduceCargo())
                 {
@@ -482,7 +482,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
                         args.push<uint16_t>(productionTransported);
 
                         auto point = Point(440, yPos);
-                        tr.drawStringLeftClipped(point, 138, Colour::black, StringIds::production_transported_percent, args);
+                        tr.drawString(point, Colour::black,  StringIds::production_transported_percent, args , { .wrap = Gfx::TextWrapMode::clip, .width = 138 });
                     }
                     // Industry Production Last Month
                     {
@@ -493,7 +493,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
                         args.push<uint32_t>(productionTransported.first);
 
                         auto point = Point(600, yPos);
-                        tr.drawStringLeftClipped(point, 138, Colour::black, StringIds::black_stringid, args);
+                        tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = 138 });
                     }
                 }
 
@@ -701,7 +701,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
             {
                 auto point = Point(3, self.height - 13);
                 auto width = self.width - 19;
-                tr.drawStringLeftClipped(point, width, Colour::black, StringIds::no_industry_available);
+                tr.drawString(point, Colour::black,  StringIds::no_industry_available , { .wrap = Gfx::TextWrapMode::clip, .width = width });
                 return;
             }
 
@@ -740,7 +740,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
                 auto point = Point(3 + self.width - 19, self.height - 13);
                 widthOffset = 138;
 
-                tr.drawStringRight(point, Colour::black, StringIds::build_cost, args);
+                tr.drawString(point, Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::right });
             }
 
             {
@@ -750,7 +750,7 @@ namespace OpenLoco::Ui::Windows::IndustryList
                 auto point = Point(3, self.height - 13);
                 auto width = self.width - 19 - widthOffset;
 
-                tr.drawStringLeftClipped(point, width, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
             }
         }
 

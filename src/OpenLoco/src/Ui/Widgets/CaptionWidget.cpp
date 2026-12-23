@@ -31,12 +31,7 @@ namespace OpenLoco::Ui::Widgets
         const auto centerPos = Point(2 + (width / 2), 1);
 
         auto formatArgs = FormatArguments(widget.textArgs);
-        tr.drawStringCentredClipped(
-            centerPos,
-            width,
-            AdvancedColour(Colour::white).outline(),
-            widget.text,
-            formatArgs);
+        tr.drawString(centerPos, AdvancedColour(Colour::white).outline(),  widget.text, formatArgs , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
     }
 
     // 0x004CF3EB
@@ -80,7 +75,7 @@ namespace OpenLoco::Ui::Widgets
         auto tr = Gfx::TextRenderer(drawingCtx);
         tr.setCurrentFont(Gfx::Font::medium_bold);
 
-        int16_t stringWidth = tr.clipString(width - 8, stringBuffer);
+        int16_t stringWidth = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  stringBuffer , { .mode = Gfx::TextMeasureMode::clip, .width = width - 8 }).width;
         stationNamePos.x -= (stringWidth - 1) / 2;
 
         if (captionStyle == Caption::Style::blackText)
@@ -89,7 +84,7 @@ namespace OpenLoco::Ui::Widgets
         }
 
         auto textPos = stationNamePos;
-        tr.drawString(textPos, AdvancedColour(Colour::black).outline(), stringBuffer);
+        tr.drawString(textPos, AdvancedColour(Colour::black).outline(),  stringBuffer );
     }
 
     void Caption::draw(Gfx::DrawingContext& drawingCtx, const Widget& widget, const WidgetState& widgetState)

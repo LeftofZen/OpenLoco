@@ -153,7 +153,7 @@ namespace OpenLoco::Ui::Windows::PromptOkCancel
         args.push(StringIds::buffer_2039);
 
         auto origin = Ui::Point(self.width / 2, 41);
-        tr.drawStringCentredWrapped(origin, self.width, Colour::black, StringIds::wcolour2_stringid, args);
+        tr.drawString(origin, Colour::black,  StringIds::wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = self.width });
     }
 
     static constexpr WindowEventList kEvents = {

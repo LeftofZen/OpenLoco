@@ -799,7 +799,7 @@ namespace OpenLoco::Ui::Windows::Terraform
                 args.push<uint32_t>(treeCost);
 
                 auto point = Point(3 + self.width - 17, self.height - 13);
-                tr.drawStringRight(point, Colour::black, StringIds::build_cost, args);
+                tr.drawString(point, Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::right });
             }
 
             {
@@ -808,7 +808,7 @@ namespace OpenLoco::Ui::Windows::Terraform
 
                 auto point = Point(3, self.height - 13);
                 auto width = self.width - 19;
-                tr.drawStringLeftClipped(point, width, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
             }
         }
 
@@ -1163,7 +1163,7 @@ namespace OpenLoco::Ui::Windows::Terraform
 
                 FormatArguments args{};
                 args.push<uint16_t>(_adjustToolSize);
-                tr.drawStringCentred(point, Colour::black, StringIds::tile_inspector_coord, args);
+                tr.drawString(point, Colour::black,  StringIds::tile_inspector_coord, args , { .align = Gfx::TextAlign::centre });
             }
 
             if (_raiseLandCost == GameCommands::kFailure)
@@ -1184,7 +1184,7 @@ namespace OpenLoco::Ui::Windows::Terraform
                 FormatArguments args{};
                 args.push<uint32_t>(_raiseLandCost);
 
-                tr.drawStringCentred(point, Colour::black, StringIds::clear_land_cost, args);
+                tr.drawString(point, Colour::black,  StringIds::clear_land_cost, args , { .align = Gfx::TextAlign::centre });
             }
         }
 
@@ -1848,7 +1848,7 @@ namespace OpenLoco::Ui::Windows::Terraform
 
                 FormatArguments args{};
                 args.push<uint16_t>(_adjustToolSize);
-                tr.drawStringCentred(point, Colour::black, StringIds::tile_inspector_coord, args);
+                tr.drawString(point, Colour::black,  StringIds::tile_inspector_coord, args , { .align = Gfx::TextAlign::centre });
             }
 
             auto xPos = toolArea.midX();
@@ -1862,7 +1862,7 @@ namespace OpenLoco::Ui::Windows::Terraform
                     args.push<uint32_t>(_raiseLandCost);
 
                     auto point = Point(xPos, yPos);
-                    tr.drawStringCentred(point, Colour::black, StringIds::increase_height_cost, args);
+                    tr.drawString(point, Colour::black,  StringIds::increase_height_cost, args , { .align = Gfx::TextAlign::centre });
                 }
             }
 
@@ -1876,7 +1876,7 @@ namespace OpenLoco::Ui::Windows::Terraform
                     args.push<uint32_t>(_lowerLandCost);
 
                     auto point = Point(xPos, yPos);
-                    tr.drawStringCentred(point, Colour::black, StringIds::decrease_height_cost, args);
+                    tr.drawString(point, Colour::black,  StringIds::decrease_height_cost, args , { .align = Gfx::TextAlign::centre });
                 }
             }
         }
@@ -2195,7 +2195,7 @@ namespace OpenLoco::Ui::Windows::Terraform
 
                 FormatArguments args{};
                 args.push<uint16_t>(_adjustToolSize);
-                tr.drawStringCentred(point, Colour::black, StringIds::tile_inspector_coord, args);
+                tr.drawString(point, Colour::black,  StringIds::tile_inspector_coord, args , { .align = Gfx::TextAlign::centre });
             }
 
             auto xPos = toolArea.midX();
@@ -2209,7 +2209,7 @@ namespace OpenLoco::Ui::Windows::Terraform
                     args.push<uint32_t>(_raiseWaterCost);
 
                     auto point = Point(xPos, yPos);
-                    tr.drawStringCentred(point, Colour::black, StringIds::increase_height_cost, args);
+                    tr.drawString(point, Colour::black,  StringIds::increase_height_cost, args , { .align = Gfx::TextAlign::centre });
                 }
             }
 
@@ -2223,7 +2223,7 @@ namespace OpenLoco::Ui::Windows::Terraform
                     args.push<uint32_t>(_lowerWaterCost);
 
                     auto point = Point(xPos, yPos);
-                    tr.drawStringCentred(point, Colour::black, StringIds::decrease_height_cost, args);
+                    tr.drawString(point, Colour::black,  StringIds::decrease_height_cost, args , { .align = Gfx::TextAlign::centre });
                 }
             }
         }
@@ -2668,7 +2668,7 @@ namespace OpenLoco::Ui::Windows::Terraform
             FormatArguments args{};
             args.push(wallObj->name);
 
-            tr.drawStringLeftClipped(point, width, Colour::black, StringIds::black_stringid, args);
+            tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
 
         // 0x004BC11C

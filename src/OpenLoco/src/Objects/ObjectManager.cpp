@@ -943,7 +943,7 @@ namespace OpenLoco::ObjectManager
         {
             FormatArguments args{};
             args.push(designed);
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::object_selection_designed, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::object_selection_designed, args );
             rowPosition.y += kDescriptionRowHeight;
         }
 
@@ -951,7 +951,7 @@ namespace OpenLoco::ObjectManager
         {
             FormatArguments args{};
             args.push(obsolete);
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::object_selection_obsolete, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::object_selection_obsolete, args );
             rowPosition.y += kDescriptionRowHeight;
         }
     }

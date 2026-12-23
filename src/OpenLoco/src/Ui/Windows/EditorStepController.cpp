@@ -109,11 +109,11 @@ namespace OpenLoco::Ui::Windows::EditorStepController
 
         auto textPos = frame.position() + labelOffset;
         auto tr = Gfx::TextRenderer(drawingCtx);
-        tr.drawStringCentred(textPos, textColour, layout.label);
+        tr.drawString(textPos, textColour,  layout.label , { .align = Gfx::TextAlign::centre });
 
         textPos.y += 10;
         auto labelStep = isPreviousButton(self) ? EditorController::getPreviousStepString() : EditorController::getNextStepString();
-        tr.drawStringCentred(textPos, textColour, labelStep);
+        tr.drawString(textPos, textColour,  labelStep , { .align = Gfx::TextAlign::centre });
     }
 
     // 0x0043D0ED

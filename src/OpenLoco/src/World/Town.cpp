@@ -101,7 +101,7 @@ namespace OpenLoco
         tr.setCurrentFont(kZoomToTownFonts[zoom.index()]);
 
         auto point = Ui::Point(labelFrame.left[zoom.index()] + 1, labelFrame.top[zoom.index()] + 1);
-        tr.drawString(point, AdvancedColour(Colour::white).outline(), buffer);
+        tr.drawString(point, AdvancedColour(Colour::white).outline(),  buffer );
     }
 
     // 0x00497616
@@ -122,7 +122,7 @@ namespace OpenLoco
             const auto index = zoom.index();
             auto font = kZoomToTownFonts[index];
 
-            const auto uiWidth = Gfx::TextRenderer::getStringWidth(font, buffer) + 2;
+            const auto uiWidth = Gfx::TextRenderer::measureString(font,  buffer , { .mode = Gfx::TextMeasureMode::width }).width + 2;
             const auto uiHeight = 11; // was a lookup on 0x4FF6FC; same for all zoom levels
 
             auto nameWidth = zoom.applyTo(uiWidth);

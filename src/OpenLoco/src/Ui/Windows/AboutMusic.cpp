@@ -144,15 +144,15 @@ namespace OpenLoco::Ui::Windows::AboutMusic
             }
 
             // Song name
-            tr.drawStringCentred(point, Colour::black, songStrings.first);
+            tr.drawString(point, Colour::black,  songStrings.first , { .align = Gfx::TextAlign::centre });
             point.y += kRowHeight;
 
             // Credit line
-            tr.drawStringCentred(point, Colour::black, songStrings.second);
+            tr.drawString(point, Colour::black,  songStrings.second , { .align = Gfx::TextAlign::centre });
             point.y += kRowHeight;
 
             // Show CS' copyright after every two lines.
-            tr.drawStringCentred(point, Colour::black, StringIds::music_copyright);
+            tr.drawString(point, Colour::black,  StringIds::music_copyright , { .align = Gfx::TextAlign::centre });
             point.y += kRowHeight + 4;
         }
     }

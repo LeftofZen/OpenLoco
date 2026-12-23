@@ -221,7 +221,7 @@ namespace OpenLoco::Ui::Windows::TextInput
         args2.push(*reinterpret_cast<uint32_t*>(_formatArgs.data() + 12));
 
         Ui::Point position = Point(window.width / 2, 30);
-        tr.drawStringCentredWrapped(position, window.width - 8, Colour::black, StringIds::wcolour2_stringid, args2);
+        tr.drawString(position, Colour::black,  StringIds::wcolour2_stringid, args2 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = window.width - 8 });
 
         auto& inputWidget = window.widgets[widx::input];
         if (drawingCtx.pushClip(Ui::Rect(inputWidget.left + 1, inputWidget.top + 1, inputWidget.width() - 2, inputWidget.height() - 2)))
@@ -234,7 +234,7 @@ namespace OpenLoco::Ui::Windows::TextInput
                 args.push(StringIds::buffer_2039);
 
                 position = { inputSession.xOffset, 1 };
-                tr.drawStringLeft(position, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(position, Colour::black,  StringIds::black_stringid, args );
             }
 
             if ((inputSession.cursorFrame % 32) < 16)
@@ -244,7 +244,7 @@ namespace OpenLoco::Ui::Windows::TextInput
 
                 if (Input::isFocused(window.type, window.number, widx::input))
                 {
-                    auto width = tr.getStringWidth(drawnBuffer);
+                    auto width = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  drawnBuffer , { .mode = Gfx::TextMeasureMode::width }).width;
                     auto cursorPos = Point(inputSession.xOffset + width, 1);
                     drawingCtx.fillRect(cursorPos.x, cursorPos.y, cursorPos.x, cursorPos.y + 9, Colours::getShade(window.getColour(WindowColour::secondary).c(), 9), Gfx::RectFlags::none);
                 }

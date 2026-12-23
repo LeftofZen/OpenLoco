@@ -228,7 +228,7 @@ namespace OpenLoco::Ui::Windows::TownList
                     args.push(town->name);
 
                     auto point = Point(0, yPos);
-                    tr.drawStringLeftClipped(point, 198, Colour::black, text_colour_id, args);
+                    tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 198 });
                 }
                 // Town Type
                 {
@@ -236,7 +236,7 @@ namespace OpenLoco::Ui::Windows::TownList
                     args.push(town->getTownSizeString());
 
                     auto point = Point(200, yPos);
-                    tr.drawStringLeftClipped(point, 278, Colour::black, text_colour_id, args);
+                    tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 278 });
                 }
                 // Town Population
                 {
@@ -245,7 +245,7 @@ namespace OpenLoco::Ui::Windows::TownList
                     args.push(town->population);
 
                     auto point = Point(280, yPos);
-                    tr.drawStringLeftClipped(point, 68, Colour::black, text_colour_id, args);
+                    tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 68 });
                 }
                 // Town Stations
                 {
@@ -254,7 +254,7 @@ namespace OpenLoco::Ui::Windows::TownList
                     args.push<int32_t>(town->numStations);
 
                     auto point = Point(350, yPos);
-                    tr.drawStringLeftClipped(point, 68, Colour::black, text_colour_id, args);
+                    tr.drawString(point, Colour::black,  text_colour_id, args , { .wrap = Gfx::TextWrapMode::clip, .width = 68 });
                 }
                 yPos += kRowHeight;
             }
@@ -659,10 +659,10 @@ namespace OpenLoco::Ui::Windows::TownList
             Common::drawTabs(self, drawingCtx);
 
             auto point = Point(3, self.widgets[widx::current_size].top + 1);
-            tr.drawStringLeft(point, Colour::black, StringIds::town_size_label);
+            tr.drawString(point, Colour::black,  StringIds::town_size_label );
 
             point = Point(3, self.height - 13);
-            tr.drawStringLeft(point, Colour::black, StringIds::select_town_size);
+            tr.drawString(point, Colour::black,  StringIds::select_town_size );
         }
 
         // 0x0049A675
@@ -908,7 +908,7 @@ namespace OpenLoco::Ui::Windows::TownList
             args.push(buildingObj->name);
 
             auto point = Point(3, self.height - 13);
-            tr.drawStringLeftClipped(point, self.width - 19, Colour::black, StringIds::black_stringid, args);
+            tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 19 });
         }
 
         // 0x0049AB31

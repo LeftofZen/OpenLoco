@@ -31,11 +31,11 @@ namespace OpenLoco::Ui::Windows::TitleVersion
 
         auto versionInfo = Version::getVersionInfo();
         auto point = Point(0, 0);
-        tr.drawString(point, AdvancedColour(Colour::white).outline(), versionInfo.c_str());
+        tr.drawString(point, AdvancedColour(Colour::white).outline(), versionInfo);
 
         auto platformInfo = Version::getPlatformInfo();
         point.y += 12;
-        tr.drawString(point, AdvancedColour(Colour::white).outline(), platformInfo.c_str());
+        tr.drawString(point, AdvancedColour(Colour::white).outline(), platformInfo);
     }
 
     static constexpr WindowEventList kEvents = {

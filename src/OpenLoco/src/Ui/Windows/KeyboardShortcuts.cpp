@@ -228,7 +228,7 @@ namespace OpenLoco::Ui::Windows::KeyboardShortcuts
             formatter.push(def->displayName);
 
             auto point = Point(0, yPos);
-            tr.drawStringLeft(point, Colour::black, format, formatter);
+            tr.drawString(point, Colour::black,  format, formatter );
 
             // Get current binding
             const auto& binding = Input::Shortcuts::getBinding(def->id);
@@ -250,7 +250,7 @@ namespace OpenLoco::Ui::Windows::KeyboardShortcuts
             formatter.push(buffer);
 
             point.x = width / 5 * 3;
-            tr.drawStringLeft(point, Colour::black, format, formatter);
+            tr.drawString(point, Colour::black,  format, formatter );
             yPos += kRowHeight;
         }
     }

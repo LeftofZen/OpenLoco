@@ -123,7 +123,7 @@ namespace OpenLoco
             args.push(amount);
             StringManager::formatString(buffer, strFormat, args);
 
-            m->offsetX = -Gfx::TextRenderer::getStringWidth(Gfx::Font::medium_bold, buffer) / 2;
+            m->offsetX = -Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  buffer , { .mode = Gfx::TextMeasureMode::width }).width / 2;
             m->wiggle = 0;
         }
         return m;

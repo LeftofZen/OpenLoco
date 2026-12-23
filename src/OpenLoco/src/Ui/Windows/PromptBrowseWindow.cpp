@@ -404,14 +404,14 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
         args.push(StringIds::empty);
         StringManager::formatString(folderBuffer, StringIds::window_browse_folder, args);
 
-        const auto folderLabelWidth = Gfx::TextRenderer::getStringWidth(Gfx::Font::medium_bold, folderBuffer);
+        const auto folderLabelWidth = Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  folderBuffer , { .mode = Gfx::TextMeasureMode::width }).width;
 
         // We'll ensure the folder width does not reach the parent button.
         const uint16_t maxWidth = self.widgets[widx::folder_path].width() - folderLabelWidth;
         auto nameBuffer = _currentDirectory.u8string();
         nameBuffer = Localisation::convertUnicodeToLoco(nameBuffer);
         strncpy(&_displayFolderBuffer[0], nameBuffer.c_str(), 512);
-        uint16_t folderWidth = Gfx::TextRenderer::getStringWidth(Gfx::Font::medium_bold, _displayFolderBuffer);
+        uint16_t folderWidth = Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  _displayFolderBuffer , { .mode = Gfx::TextMeasureMode::width }).width;
 
         // If the folder already fits, we're done.
         if (folderWidth <= maxWidth)
@@ -439,7 +439,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
 
             // Prepare for the next pass, if needed.
             relativeDirectory++;
-        } while (Gfx::TextRenderer::getStringWidth(Gfx::Font::medium_bold, _displayFolderBuffer) > maxWidth);
+        } while (Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  _displayFolderBuffer , { .mode = Gfx::TextMeasureMode::width }).width > maxWidth);
     }
 
     static FormatArguments getStringPtrFormatArgs(const char* buffer)
@@ -481,12 +481,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
 
                 auto args = getStringPtrFormatArgs(nameBuffer.c_str());
                 auto point = Point(x + (width / 2), y);
-                tr.drawStringCentredClipped(
-                    point,
-                    width,
-                    Colour::black,
-                    StringIds::wcolour2_stringid,
-                    args);
+                tr.drawString(point, Colour::black,  StringIds::wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
                 y += 12;
 
                 if (_fileType == BrowseFileType::savedGame)
@@ -512,7 +507,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
         {
             // Draw filename label
             auto point = Point(3, filenameBox.top + 2);
-            tr.drawStringLeft(point, Colour::black, StringIds::window_browse_filename);
+            tr.drawString(point, Colour::black,  StringIds::window_browse_filename );
 
             // Clip to text box
             if (drawingCtx.pushClip(Ui::Rect(filenameBox.left + 1, filenameBox.top + 1, filenameBox.right - filenameBox.left - 1, filenameBox.bottom - filenameBox.top - 1)))
@@ -552,13 +547,13 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
         // Company
         {
             auto args = getStringPtrFormatArgs(saveInfo.company);
-            point = tr.drawStringLeftWrapped(point, maxWidth, Colour::black, StringIds::window_browse_company, args);
+            point = tr.drawString(point, Colour::black,  StringIds::window_browse_company, args , { .wrap = Gfx::TextWrapMode::wrap, .width = maxWidth });
         }
 
         // Owner
         {
             auto args = getStringPtrFormatArgs(saveInfo.owner);
-            point = tr.drawStringLeftWrapped(point, maxWidth, Colour::black, StringIds::owner_label, args);
+            point = tr.drawString(point, Colour::black,  StringIds::owner_label, args , { .wrap = Gfx::TextWrapMode::wrap, .width = maxWidth });
         }
 
         // Date
@@ -566,7 +561,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
             auto argsBuf = FormatArgumentsBuffer{};
             auto args = FormatArguments{ argsBuf };
             args.push(saveInfo.date);
-            point = tr.drawStringLeftWrapped(point, maxWidth, Colour::black, StringIds::window_browse_date, args);
+            point = tr.drawString(point, Colour::black,  StringIds::window_browse_date, args , { .wrap = Gfx::TextWrapMode::wrap, .width = maxWidth });
         }
 
         // Challenge progress
@@ -588,7 +583,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
             auto argsBuf = FormatArgumentsBuffer{};
             auto args = FormatArguments{ argsBuf };
             args.push(progress);
-            tr.drawStringLeftWrapped(point, maxWidth, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::wrap, .width = maxWidth });
         }
     }
 
@@ -623,7 +618,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
             auto imageId = Gfx::recolour(ImageIds::random_map_watermark, window.getColour(WindowColour::secondary).c());
             drawingCtx.drawImage(ZoomLevel::full, x, y, imageId);
             auto origin = Ui::Point(x + 64, y + 60);
-            tr.drawStringCentredWrapped(origin, 128, Colour::black, StringIds::randomly_generated_landscape);
+            tr.drawString(origin, Colour::black,  StringIds::randomly_generated_landscape , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = 128 });
         }
     }
 
@@ -635,7 +630,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
         Ui::Point origin = { 0, 1 };
         {
             auto args = getStringPtrFormatArgs(text);
-            tr.drawStringLeft(origin, Colour::black, StringIds::black_stringid, args);
+            tr.drawString(origin, Colour::black,  StringIds::black_stringid, args );
         }
 
         if (showCaret)
@@ -643,7 +638,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
             if (caret == -1)
             {
                 // Draw horizontal caret
-                tr.drawStringLeft(origin, Colour::black, StringIds::window_browse_input_caret);
+                tr.drawString(origin, Colour::black,  StringIds::window_browse_input_caret );
             }
             else
             {
@@ -652,7 +647,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
                 const std::string gbuffer = std::string(text, caret);
                 auto args = getStringPtrFormatArgs(gbuffer.c_str());
                 origin = { 0, 1 };
-                origin = tr.drawStringLeft(origin, Colour::black, StringIds::black_stringid, args);
+                origin = tr.drawString(origin, Colour::black,  StringIds::black_stringid, args );
 
                 // Draw vertical caret
                 drawingCtx.drawRect(origin.x, origin.y, 1, 9, Colours::getShade(window.getColour(WindowColour::secondary).c(), 9), Gfx::RectFlags::none);
@@ -714,7 +709,7 @@ namespace OpenLoco::Ui::Windows::PromptBrowse
             // Draw the name
             auto args = getStringPtrFormatArgs(nameBuffer.c_str());
             auto point = Point(x, y);
-            tr.drawStringLeft(point, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args );
 
             y += lineHeight;
             i++;

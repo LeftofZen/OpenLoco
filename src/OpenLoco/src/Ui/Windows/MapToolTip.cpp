@@ -136,12 +136,12 @@ namespace OpenLoco::Ui::Windows::MapToolTip
         if (_mapTooltipOwner == CompanyId::null || _mapTooltipOwner == CompanyManager::getControllingId())
         {
             Ui::Point origin(self.width / 2, self.height / 2 - 5);
-            tr.drawStringCentredWrapped(origin, self.width, Colour::black, StringIds::outlined_wcolour2_stringid, args);
+            tr.drawString(origin, Colour::black,  StringIds::outlined_wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = self.width });
         }
         else
         {
             Ui::Point origin(self.width / 2 + 13, self.height / 2 - 5);
-            auto basePoint = tr.drawStringCentredWrapped(origin, self.width - 28, Colour::black, StringIds::outlined_wcolour2_stringid, args);
+            auto basePoint = tr.drawString(origin, Colour::black,  StringIds::outlined_wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = self.width - 28 });
 
             auto left = basePoint.x - 28;
             auto top = self.height / 2 - 13;

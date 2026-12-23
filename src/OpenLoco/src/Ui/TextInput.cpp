@@ -87,8 +87,8 @@ namespace OpenLoco::Ui::TextInput
         std::string cursorStr = buffer.substr(0, cursorPosition);
 
         const auto font = Gfx::Font::medium_bold;
-        const auto stringWidth = Gfx::TextRenderer::getStringWidth(font, buffer.c_str());
-        const auto cursorX = Gfx::TextRenderer::getStringWidth(font, cursorStr.c_str());
+        const auto stringWidth = Gfx::TextRenderer::measureString(font, buffer, { .mode = Gfx::TextMeasureMode::width }).width;
+        const auto cursorX = Gfx::TextRenderer::measureString(font, cursorStr, { .mode = Gfx::TextMeasureMode::width }).width;
 
         const int x = xOffset + cursorX;
 
@@ -120,8 +120,8 @@ namespace OpenLoco::Ui::TextInput
         std::string cursorStr = buffer.substr(0, cursorPosition);
 
         const auto font = Gfx::Font::medium_bold;
-        const auto stringWidth = Gfx::TextRenderer::getStringWidth(font, buffer.c_str());
-        const auto cursorX = Gfx::TextRenderer::getStringWidth(font, cursorStr.c_str());
+        const auto stringWidth = Gfx::TextRenderer::measureString(font, buffer, { .mode = Gfx::TextMeasureMode::width }).width;
+        const auto cursorX = Gfx::TextRenderer::measureString(font, cursorStr, { .mode = Gfx::TextMeasureMode::width }).width;
 
         const auto midX = containerWidth / 2;
 

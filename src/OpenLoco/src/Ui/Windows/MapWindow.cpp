@@ -1375,7 +1375,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             }
 
             auto point = Point(x + 6, y);
-            tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
             y += 10;
         }
@@ -1425,7 +1425,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             }
 
             auto point = Point(x + 6, y);
-            tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
             y += 10;
         }
@@ -1463,7 +1463,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             }
 
             auto point = Point(x + 6, y);
-            tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
             y += 10;
         }
@@ -1516,7 +1516,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             }
 
             auto point = Point(x + 6, y);
-            tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
             y += 10;
         }
@@ -1548,7 +1548,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             }
 
             auto point = Point(x + 6, y);
-            tr.drawStringLeftClipped(point, 94, Colour::black, stringId, args);
+            tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::clip, .width = 94 });
 
             y += 10;
         }
@@ -1748,7 +1748,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
         auto point = Point(widget.left - 1, widget.top - 1);
         auto width = widget.width();
 
-        tr.drawStringLeftClipped(point, width, Colour::black, StringIds::black_stringid, args);
+        tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
     }
 
     // 0x0046BF0F based on
@@ -2153,7 +2153,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             StringManager::formatString(townNameBuffer, town.name);
             tr.setCurrentFont(Gfx::Font::small);
 
-            auto strWidth = tr.getStringWidth(townNameBuffer);
+            auto strWidth = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  townNameBuffer , { .mode = Gfx::TextMeasureMode::width }).width;
 
             strWidth /= 2;
 
@@ -2161,7 +2161,7 @@ namespace OpenLoco::Ui::Windows::MapWindow
             townPos.y -= 3;
 
             tr.setCurrentFont(Gfx::Font::small);
-            tr.drawString(townPos, AdvancedColour(Colour::purple).outline(), townNameBuffer);
+            tr.drawString(townPos, AdvancedColour(Colour::purple).outline(),  townNameBuffer );
         }
     }
 

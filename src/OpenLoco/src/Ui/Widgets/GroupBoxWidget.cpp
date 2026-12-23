@@ -22,8 +22,8 @@ namespace OpenLoco::Ui::Widgets
             StringManager::formatString(buffer, sizeof(buffer), widget.text);
 
             auto point = Point(5, 0);
-            tr.drawString(point, colour, buffer);
-            textEndPos = 5 + tr.getStringWidth(buffer) + 1;
+            tr.drawString(point, colour,  buffer );
+            textEndPos = 5 + Gfx::TextRenderer::measureString(tr.getCurrentFont(),  buffer , { .mode = Gfx::TextMeasureMode::width }).width + 1;
         }
 
         // Prepare border position and size

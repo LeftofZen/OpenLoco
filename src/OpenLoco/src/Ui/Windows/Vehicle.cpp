@@ -1134,7 +1134,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
 
                 auto& widget = self.widgets[widx::status];
                 auto point = Point(widget.left - 1, widget.top - 1);
-                tr.drawStringLeftClipped(point, widget.width() - 1, Colour::black, strFormat, args);
+                tr.drawString(point, Colour::black,  strFormat, args , { .wrap = Gfx::TextWrapMode::clip, .width = widget.width() - 1 });
             }
 
             Widget& speedWidget = self.widgets[widx::speedControl];
@@ -1143,10 +1143,10 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 drawingCtx.drawImage(ZoomLevel::full, speedWidget.left, speedWidget.top + 10, Gfx::recolour(ImageIds::speed_control_track, self.getColour(WindowColour::secondary).c()));
 
                 auto point = Point(speedWidget.midX(), speedWidget.top + 4);
-                tr.drawStringCentred(point, Colour::black, StringIds::tiny_power);
+                tr.drawString(point, Colour::black,  StringIds::tiny_power , { .align = Gfx::TextAlign::centre });
 
                 point = Point(speedWidget.midX(), speedWidget.bottom - 10);
-                tr.drawStringCentred(point, Colour::black, StringIds::tiny_brake);
+                tr.drawString(point, Colour::black,  StringIds::tiny_brake , { .align = Gfx::TextAlign::centre });
 
                 drawingCtx.drawImage(ZoomLevel::full, speedWidget.left + 1, speedWidget.top + 57 - veh->manualPower, Gfx::recolour(ImageIds::speed_control_thumb, self.getColour(WindowColour::secondary).c()));
             }
@@ -1158,7 +1158,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
 
                 auto& button = self.widgets[widx::viewport];
                 auto origin = Point(button.midX(), button.midY());
-                tr.drawStringCentredWrapped(origin, button.width() - 6, Colour::black, StringIds::click_on_view_select_string_id_start, args);
+                tr.drawString(origin, Colour::black,  StringIds::click_on_view_select_string_id_start, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = button.width() - 6 });
             }
         }
 
@@ -1930,7 +1930,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 {
                     str = StringIds::vehicle_details_total_power_and_weight;
                 }
-                tr.drawStringLeftClipped(pos, std::min<uint16_t>(self.width - 6, textRightEdge), Colour::black, str, args);
+                tr.drawString(pos, Colour::black,  str, args , { .wrap = Gfx::TextWrapMode::clip, .width = std::min<uint16_t>(self.width - 6, textRightEdge) });
             }
 
             // Draw max (rack rail) speed and reliability
@@ -1946,7 +1946,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 {
                     str = StringIds::vehicle_details_max_speed_and_rack_rail_and_reliability;
                 }
-                tr.drawStringLeftClipped(pos, std::min<uint16_t>(self.width - 16, textRightEdge), Colour::black, str, args);
+                tr.drawString(pos, Colour::black,  str, args , { .wrap = Gfx::TextWrapMode::clip, .width = std::min<uint16_t>(self.width - 16, textRightEdge) });
             }
 
             // Draw car count and vehicle length
@@ -1960,7 +1960,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                     str = StringIds::vehicle_car_count_and_length;
                     args.push<uint32_t>(head->getCarCount());
                 }
-                tr.drawStringLeftClipped(pos, std::min<uint16_t>(self.width - 16, textRightEdge), Colour::black, str, args);
+                tr.drawString(pos, Colour::black,  str, args , { .wrap = Gfx::TextWrapMode::clip, .width = std::min<uint16_t>(self.width - 16, textRightEdge) });
             }
         }
 
@@ -2010,7 +2010,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
 
                 {
                     auto point = Point(x, y);
-                    tr.drawStringLeft(point, Colour::black, carStr, args);
+                    tr.drawString(point, Colour::black,  carStr, args );
                 }
 
                 pos.y += self.rowHeight;
@@ -2336,7 +2336,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 args.push<StringId>(StringIds::buffer_1250);
 
                 auto point = Point(3, self.height - 25);
-                tr.drawStringLeftClipped(point, self.width - 15, Colour::black, StringIds::total_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::total_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 15 });
             }
 
             // draw cargo capacity
@@ -2348,7 +2348,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 args.push<StringId>(StringIds::buffer_1250);
 
                 auto point = Point(3, self.height - 13);
-                tr.drawStringLeftClipped(point, self.width - 15, Colour::black, StringIds::vehicle_capacity_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::vehicle_capacity_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 15 });
             }
         }
 
@@ -2374,7 +2374,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
             args.push(station->town);
 
             auto point = Point(x, y);
-            tr.drawStringLeft(point, Colour::black, strFormat, args);
+            tr.drawString(point, Colour::black,  strFormat, args );
             y += 10;
         }
 
@@ -2430,7 +2430,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                         args.push<StringId>(StringIds::cargo_empty);
 
                         auto point = Point(kCargoXPos, cargoTextYPos + 5);
-                        tr.drawStringLeft(point, Colour::black, strFormat, args);
+                        tr.drawString(point, Colour::black,  strFormat, args );
                     }
                 }
 
@@ -2749,7 +2749,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                     FormatArguments args{};
                     args.push<uint32_t>(veh1->lastIncome.day);
                     // Last income on: {DATE DMY}
-                    tr.drawStringLeft(pos, Colour::black, StringIds::last_income_on_date, args);
+                    tr.drawString(pos, Colour::black,  StringIds::last_income_on_date, args );
                 }
 
                 pos.y += 10;
@@ -2774,7 +2774,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
 
                     // {STRINGID} transported {INT16} blocks in {INT16} days = {CURRENCY32}
                     pos.x += 4;
-                    tr.drawStringLeftWrapped(pos, self.width - 12, Colour::black, StringIds::transported_blocks_in_days, args);
+                    tr.drawString(pos, Colour::black,  StringIds::transported_blocks_in_days, args , { .wrap = Gfx::TextWrapMode::wrap, .width = self.width - 12 });
                     pos.x -= 4;
 
                     // TODO: fix function to take pointer to offset
@@ -2784,7 +2784,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
             else
             {
                 // Last income: N/A"
-                tr.drawStringLeft(pos, Colour::black, StringIds::last_income_na);
+                tr.drawString(pos, Colour::black,  StringIds::last_income_na );
                 pos.y += 10;
             }
 
@@ -2795,7 +2795,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 // Last journey average speed: {VELOCITY}
                 FormatArguments args{};
                 args.push(head->lastAverageSpeed);
-                tr.drawStringLeft(pos, Colour::black, StringIds::last_journey_average_speed, args);
+                tr.drawString(pos, Colour::black,  StringIds::last_journey_average_speed, args );
                 pos.y += 10 + 5;
             }
 
@@ -2803,7 +2803,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 // Monthly Running Cost: {CURRENCY32}
                 FormatArguments args{};
                 args.push(head->calculateRunningCost());
-                tr.drawStringLeft(pos, Colour::black, StringIds::vehicle_monthly_running_cost, args);
+                tr.drawString(pos, Colour::black,  StringIds::vehicle_monthly_running_cost, args );
                 pos.y += 10;
             }
 
@@ -2812,7 +2812,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 FormatArguments args{};
                 auto monthlyProfit = (train.veh2->totalRecentProfit()) / 4;
                 args.push(monthlyProfit);
-                tr.drawStringLeft(pos, Colour::black, StringIds::vehicle_monthly_profit, args);
+                tr.drawString(pos, Colour::black,  StringIds::vehicle_monthly_profit, args );
                 pos.y += 10 + 5;
             }
 
@@ -2821,7 +2821,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 FormatArguments args{};
                 args.push(train.head->totalRefundCost);
                 pos.y = self.height - 14;
-                tr.drawStringLeft(pos, Colour::black, StringIds::sale_value_of_vehicle, args);
+                tr.drawString(pos, Colour::black,  StringIds::sale_value_of_vehicle, args );
             }
         }
 
@@ -3908,7 +3908,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
             {
                 // Location at bottom left edge of window
                 auto loc = Point(3, self.height - 13);
-                tr.drawStringLeftClipped(loc, self.width - 14, Colour::black, StringIds::route_click_on_waypoint);
+                tr.drawString(loc, Colour::black,  StringIds::route_click_on_waypoint , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 14 });
             }
         }
 
@@ -4000,8 +4000,8 @@ namespace OpenLoco::Ui::Windows::Vehicle
             StringManager::formatString(buffer, std::size(buffer), strFormat, args);
 
             tr.setCurrentFont(Gfx::Font::medium_bold);
-            tr.drawString(Point(8, y - 1), Colour::black, buffer);
-            auto labelWidth = tr.getStringWidth(buffer);
+            tr.drawString(Point(8, y - 1), Colour::black,  buffer );
+            auto labelWidth = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  buffer , { .mode = Gfx::TextMeasureMode::width }).width;
 
             if (order.hasFlags(Vehicles::OrderFlags::HasNumber))
             {
@@ -4032,7 +4032,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
             if (head->sizeOfOrderTable == 1)
             {
                 auto point = Point(8, 0);
-                tr.drawStringLeft(point, Colour::black, StringIds::no_route_defined);
+                tr.drawString(point, Colour::black,  StringIds::no_route_defined );
                 rowNum++; // Used to move down the text
             }
 
@@ -4081,7 +4081,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
                 if (head->currentOrder + head->orderTableOffset == order.getOffset())
                 {
                     auto point = Point(1, y - 1);
-                    tr.drawStringLeft(point, Colour::black, StringIds::orders_current_order);
+                    tr.drawString(point, Colour::black,  StringIds::orders_current_order );
                 }
 
                 rowNum++;
@@ -4103,7 +4103,7 @@ namespace OpenLoco::Ui::Windows::Vehicle
 
             loc.y -= 1;
             auto args = FormatArguments::common(orderString[0]);
-            tr.drawStringLeft(loc, Colour::black, strFormat, args);
+            tr.drawString(loc, Colour::black,  strFormat, args );
         }
 
         static constexpr WindowEventList kEvents = {

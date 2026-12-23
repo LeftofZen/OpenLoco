@@ -169,7 +169,7 @@ namespace OpenLoco::Ui::Windows::Industry
             auto widget = &self.widgets[widx::status_bar];
             auto point = Point(widget->left - 1, widget->top - 1);
             auto width = widget->width();
-            tr.drawStringLeftClipped(point, width, Colour::black, StringIds::black_stringid, args);
+            tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
 
         // 0x00455C86
@@ -466,7 +466,7 @@ namespace OpenLoco::Ui::Windows::Industry
             // Draw Last Months received cargo stats
             if (industry->canReceiveCargo())
             {
-                tr.drawStringLeft(origin, Colour::black, StringIds::received_cargo);
+                tr.drawString(origin, Colour::black,  StringIds::received_cargo );
                 origin.x += 4;
                 origin.y += 10;
 
@@ -488,7 +488,7 @@ namespace OpenLoco::Ui::Windows::Industry
                         }
                         args.push<uint32_t>(industry->receivedCargoQuantityPreviousMonth[cargoNumber]);
 
-                        origin = tr.drawStringLeftWrapped(origin, 290, Colour::black, StringIds::black_stringid, args);
+                        origin = tr.drawString(origin, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 290 });
                     }
                     cargoNumber++;
                 }
@@ -496,7 +496,7 @@ namespace OpenLoco::Ui::Windows::Industry
                 origin.x -= 4;
 
                 // Draw input buffer stats
-                tr.drawStringLeft(origin, Colour::black, StringIds::cargo_awaiting_processing);
+                tr.drawString(origin, Colour::black,  StringIds::cargo_awaiting_processing );
                 origin.y += 10;
                 origin.x += 4;
                 cargoNumber = 0;
@@ -517,7 +517,7 @@ namespace OpenLoco::Ui::Windows::Industry
                         }
                         args.push<uint32_t>(industry->receivedCargoQuantityDailyTotal[cargoNumber]);
 
-                        origin = tr.drawStringLeftWrapped(origin, 290, Colour::black, StringIds::black_stringid, args);
+                        origin = tr.drawString(origin, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 290 });
                     }
                     cargoNumber++;
                 }
@@ -528,7 +528,7 @@ namespace OpenLoco::Ui::Windows::Industry
             // Draw Last Months produced cargo stats
             if (industry->canProduceCargo())
             {
-                tr.drawStringLeft(origin, Colour::black, StringIds::produced_cargo);
+                tr.drawString(origin, Colour::black,  StringIds::produced_cargo );
                 origin.y += 10;
                 origin.x += 4;
 
@@ -551,7 +551,7 @@ namespace OpenLoco::Ui::Windows::Industry
                         args.push<uint32_t>(industry->producedCargoQuantityPreviousMonth[cargoNumber]);
                         args.push<uint16_t>(industry->producedCargoPercentTransportedPreviousMonth[cargoNumber]);
 
-                        origin = tr.drawStringLeftWrapped(origin, 290, Colour::black, StringIds::transported_cargo, args);
+                        origin = tr.drawString(origin, Colour::black,  StringIds::transported_cargo, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 290 });
                     }
                     cargoNumber++;
                 }
@@ -559,7 +559,7 @@ namespace OpenLoco::Ui::Windows::Industry
                 origin.x -= 4;
 
                 // Draw output buffer stats
-                tr.drawStringLeft(origin, Colour::black, StringIds::cargo_awaiting_transport);
+                tr.drawString(origin, Colour::black,  StringIds::cargo_awaiting_transport );
                 origin.y += 10;
                 origin.x += 4;
 
@@ -581,7 +581,7 @@ namespace OpenLoco::Ui::Windows::Industry
                         }
                         args.push<uint32_t>(industry->outputBuffer[cargoNumber]);
 
-                        origin = tr.drawStringLeftWrapped(origin, 290, Colour::black, StringIds::black_stringid, args);
+                        origin = tr.drawString(origin, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 290 });
                     }
                     cargoNumber++;
                 }
@@ -658,7 +658,7 @@ namespace OpenLoco::Ui::Windows::Industry
                 args.push(cargoObj->unitsAndCargoName);
 
                 auto point = Point(2, -24 + 68);
-                tr.drawStringLeft(point, Colour::black, StringIds::production_graph_label, args);
+                tr.drawString(point, Colour::black,  StringIds::production_graph_label, args );
             }
 
             // Draw Y label and grid lines.
@@ -672,7 +672,7 @@ namespace OpenLoco::Ui::Windows::Industry
                 drawingCtx.drawRect(41, yPos, 239, 1, Colours::getShade(self.getColour(WindowColour::secondary).c(), 4), Gfx::RectFlags::none);
 
                 auto point = Point(39, yPos - 6);
-                tr.drawStringRight(point, Colour::black, StringIds::population_graph_people, args);
+                tr.drawString(point, Colour::black,  StringIds::population_graph_people, args , { .align = Gfx::TextAlign::right });
 
                 yTick += 1000;
             }
@@ -698,7 +698,7 @@ namespace OpenLoco::Ui::Windows::Industry
                         args.push(year);
 
                         auto point = Point(xPos, yPos);
-                        tr.drawStringCentred(point, Colour::black, StringIds::population_graph_year, args);
+                        tr.drawString(point, Colour::black,  StringIds::population_graph_year, args , { .align = Gfx::TextAlign::centre });
                     }
 
                     drawingCtx.drawRect(xPos, yPos + 11, 1, self.height - 74, Colours::getShade(self.getColour(WindowColour::secondary).c(), 4), Gfx::RectFlags::none);

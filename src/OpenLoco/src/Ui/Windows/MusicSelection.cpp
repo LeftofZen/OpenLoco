@@ -243,7 +243,7 @@ namespace OpenLoco::Ui::Windows::MusicSelection
                 auto argsBuf = FormatArgumentsBuffer{};
                 auto args = FormatArguments{ argsBuf };
                 args.push(StringIds::checkmark);
-                tr.drawStringLeft(point, window.getColour(WindowColour::secondary), StringIds::wcolour2_stringid, args);
+                tr.drawString(point, window.getColour(WindowColour::secondary),  StringIds::wcolour2_stringid, args );
             }
 
             // Draw track title.
@@ -254,7 +254,7 @@ namespace OpenLoco::Ui::Windows::MusicSelection
                 auto argsBuf = FormatArgumentsBuffer{};
                 auto args = FormatArguments{ argsBuf };
                 args.push(musicTitle);
-                tr.drawStringLeft(point, window.getColour(WindowColour::secondary), textColour, args);
+                tr.drawString(point, window.getColour(WindowColour::secondary),  textColour, args );
             }
 
             // Draw track years.
@@ -270,26 +270,26 @@ namespace OpenLoco::Ui::Windows::MusicSelection
                     args.push(StringIds::year_range);
                     args.push(musicInfo.startYear);
                     args.push(musicInfo.endYear);
-                    tr.drawStringLeft(point, window.getColour(WindowColour::secondary), textColour, args);
+                    tr.drawString(point, window.getColour(WindowColour::secondary),  textColour, args );
                 }
                 else if (hasStart)
                 {
                     args.push(StringIds::year_range_no_end);
                     args.push(musicInfo.startYear);
-                    tr.drawStringLeft(point, window.getColour(WindowColour::secondary), textColour, args);
+                    tr.drawString(point, window.getColour(WindowColour::secondary),  textColour, args );
                 }
                 else if (hasEnd)
                 {
                     args.push(StringIds::year_range_no_start);
                     args.push(musicInfo.endYear);
                     point.x += kColumnYearsWidth - ScrollView::kScrollbarSize - 7;
-                    tr.drawStringRight(point, window.getColour(WindowColour::secondary), textColour, args);
+                    tr.drawString(point, window.getColour(WindowColour::secondary),  textColour, args , { .align = Gfx::TextAlign::right });
                 }
                 else
                 {
                     // TODO differentiate tracks that play on all years vs tracks that play on no years, if the former ever comes up
                     args.push(StringIds::year_range_no_start_no_end);
-                    tr.drawStringLeft(point, window.getColour(WindowColour::secondary), textColour, args);
+                    tr.drawString(point, window.getColour(WindowColour::secondary),  textColour, args );
                 }
             }
 

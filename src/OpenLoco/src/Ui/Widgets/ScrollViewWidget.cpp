@@ -50,7 +50,7 @@ namespace OpenLoco::Ui::Widgets
         // Left arrow
         {
             const char* hLeftStr = "\x90\xBE";
-            tr.drawString(scrollPos + Point{ kArrowOffset, 0 }, Colour::black, hLeftStr);
+            tr.drawString(scrollPos + Point{ kArrowOffset, 0 }, Colour::black,  hLeftStr );
         }
 
         // Right button
@@ -68,10 +68,7 @@ namespace OpenLoco::Ui::Widgets
         // Right arrow
         {
             const char* hRightStr = "\x90\xAF";
-            tr.drawString(
-                scrollPos + Point{ scrollSize.width - kScrollButtonSize.width + kScrollbarMargin + kArrowOffset, 0 },
-                Colour::black,
-                hRightStr);
+            tr.drawString(scrollPos + Point{ scrollSize.width - kScrollButtonSize.width + kScrollbarMargin + kArrowOffset, 0 }, Colour::black,  hRightStr );
         }
 
         // Thumb
@@ -124,7 +121,7 @@ namespace OpenLoco::Ui::Widgets
         // Up arrow
         {
             const char* vTopStr = "\x90\xA0";
-            tr.drawString(scrollPos + Point{ 1, -1 }, Colour::black, vTopStr);
+            tr.drawString(scrollPos + Point{ 1, -1 }, Colour::black,  vTopStr );
         }
 
         // Down button
@@ -142,10 +139,7 @@ namespace OpenLoco::Ui::Widgets
         // Down arrow
         {
             const char* vBottomStr = "\x90\xAA";
-            tr.drawString(
-                scrollPos + Point{ kScrollbarMargin, scrollSize.height - kScrollButtonSize.height },
-                Colour::black,
-                vBottomStr);
+            tr.drawString(scrollPos + Point{ kScrollbarMargin, scrollSize.height - kScrollButtonSize.height }, Colour::black,  vBottomStr );
         }
 
         // Thumb

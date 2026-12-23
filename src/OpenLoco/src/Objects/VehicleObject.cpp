@@ -43,25 +43,25 @@ namespace OpenLoco
         {
             FormatArguments args{};
             args.push(power);
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::object_selection_power, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::object_selection_power, args );
             rowPosition.y += kDescriptionRowHeight;
         }
         {
             FormatArguments args{};
             args.push<uint32_t>(StringManager::internalLengthToComma1DP(getLength()));
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::object_selection_length, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::object_selection_length, args );
             rowPosition.y += kDescriptionRowHeight;
         }
         {
             FormatArguments args{};
             args.push(weight);
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::object_selection_weight, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::object_selection_weight, args );
             rowPosition.y += kDescriptionRowHeight;
         }
         {
             FormatArguments args{};
             args.push(speed);
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::object_selection_max_speed, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::object_selection_max_speed, args );
         }
         auto buffer = StringManager::getBufferString(StringIds::buffer_1250);
         // Clear buffer
@@ -71,7 +71,7 @@ namespace OpenLoco
 
         if (StringManager::locoStrlen(buffer) != 0)
         {
-            tr.drawStringLeftWrapped(rowPosition, width - 4, Colour::black, StringIds::buffer_1250);
+            tr.drawString(rowPosition, Colour::black,  StringIds::buffer_1250 , { .wrap = Gfx::TextWrapMode::wrap, .width = width - 4 });
         }
     }
 

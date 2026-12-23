@@ -396,7 +396,7 @@ namespace OpenLoco::Ui::Windows::Construction::Signal
             FormatArguments args{};
             args.push(trainSignalObject->description);
 
-            tr.drawStringLeftWrapped({ 3, 63 }, 130, Colour::black, StringIds::signal_black, args);
+            tr.drawString({ 3, 63 }, Colour::black,  StringIds::signal_black, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 130 });
         }
 
         auto baseImageId = trainSignalObject->image;
@@ -433,7 +433,7 @@ namespace OpenLoco::Ui::Windows::Construction::Signal
             FormatArguments args{};
             args.push<uint32_t>(cState.signalCost);
             auto point = Point(kWidth / 2, kHeight - kSpacing - 12); // drawn at the bottom of the window, centered
-            tr.drawStringCentred(point, Colour::black, StringIds::build_cost, args);
+            tr.drawString(point, Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::centre });
         }
     }
 

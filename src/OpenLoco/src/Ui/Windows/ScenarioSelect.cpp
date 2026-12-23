@@ -211,7 +211,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             auto argsBuf = FormatArgumentsBuffer{};
             auto args = FormatArguments{ argsBuf };
             args.push(caption);
-            tr.drawStringCentredWrapped(origin, widget.width() - 4, Colour::black, StringIds::wcolour2_stringid, args);
+            tr.drawString(origin, Colour::black,  StringIds::wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = widget.width() - 4 });
         }
 
         // Scenario selected?
@@ -264,7 +264,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
 
             x += colWidth / 2;
 
-            tr.drawStringCentredClipped(Point(x, y), 170, Colour::black, StringIds::wcolour2_stringid, args);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = 170 });
 
             y += 14;
         }
@@ -316,7 +316,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             args.push(StringIds::randomly_generated_landscape);
 
             // Overlay random map note.
-            tr.drawStringCentredWrapped(Point(x, y), 128, Colour::black, StringIds::wcolour2_stringid, args);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::wcolour2_stringid, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = 128 });
         }
 
         {
@@ -330,12 +330,12 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             FormatArguments args{};
             args.push(StringIds::buffer_2039);
 
-            auto point = tr.drawStringLeftWrapped(Point(x, y), 170, Colour::black, StringIds::black_stringid, args);
+            auto point = tr.drawString(Point(x, y), Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 170 });
             y = point.y;
 
             // Challenge header
             y += 5;
-            tr.drawStringLeft(Point(x, y), Colour::black, StringIds::challenge_label);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::challenge_label );
 
             // Challenge text
             str = StringManager::getBufferString(StringIds::buffer_1250);
@@ -345,7 +345,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             args = FormatArguments();
             args.push(StringIds::buffer_1250);
 
-            point = tr.drawStringLeftWrapped(Point(x, y), 170, Colour::black, StringIds::challenge_value, args);
+            point = tr.drawString(Point(x, y), Colour::black,  StringIds::challenge_value, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 170 });
             y = point.y;
 
             // Start year
@@ -353,7 +353,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             args = FormatArguments();
             args.push(scenarioInfo->startYear);
 
-            tr.drawStringLeft(Point(x, y), Colour::black, StringIds::challenge_start_date, args);
+            tr.drawString(Point(x, y), Colour::black,  StringIds::challenge_start_date, args );
 
             // Competing companies
             y += 10;
@@ -361,7 +361,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             args.push<uint16_t>(scenarioInfo->numCompetingCompanies);
             StringId competitionStringId = scenarioInfo->numCompetingCompanies == 0 ? StringIds::challenge_competing_companies_none : StringIds::challenge_competing_companies_up_to;
 
-            point = tr.drawStringLeftWrapped(Point(x, y), 170, Colour::black, competitionStringId, args);
+            point = tr.drawString(Point(x, y), Colour::black,  competitionStringId, args , { .wrap = Gfx::TextWrapMode::wrap, .width = 170 });
             y = point.y;
 
             if (scenarioInfo->numCompetingCompanies == 0 || scenarioInfo->competingCompanyDelay == 0)
@@ -373,7 +373,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
             args = FormatArguments();
             args.push<uint16_t>(scenarioInfo->competingCompanyDelay);
             competitionStringId = scenarioInfo->competingCompanyDelay == 1 ? StringIds::competition_not_starting_for_month : StringIds::competition_not_starting_for_months;
-            tr.drawStringLeft(Point(x, y), Colour::black, competitionStringId, args);
+            tr.drawString(Point(x, y), Colour::black,  competitionStringId, args );
         }
     }
 
@@ -425,7 +425,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
                 args.push(StringIds::buffer_2039);
 
                 auto point = Point(210, y + 1);
-                tr.drawStringCentred(point, Colour::black, formatStringId, args);
+                tr.drawString(point, Colour::black,  formatStringId, args , { .align = Gfx::TextAlign::centre });
             }
 
             // Completed?
@@ -450,7 +450,7 @@ namespace OpenLoco::Ui::Windows::ScenarioSelect
                 args.push<uint16_t>(scenarioInfo->completedMonths % 12);
 
                 auto point = Point((self.widgets[widx::list].width() - ScrollView::kScrollbarSize) / 2, y + 10);
-                tr.drawStringCentred(point, Colour::black, formatStringId, args);
+                tr.drawString(point, Colour::black,  formatStringId, args , { .align = Gfx::TextAlign::centre });
             }
 
             y += kRowHeight;

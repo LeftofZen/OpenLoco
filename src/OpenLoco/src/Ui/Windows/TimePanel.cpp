@@ -189,7 +189,7 @@ namespace OpenLoco::Ui::Windows::TimePanel
         {
             auto& widget = _widgets[widx::date_btn];
             auto point = Point(widget.midX(), widget.top + 1);
-            tr.drawStringCentred(point, c, format, args);
+            tr.drawString(point, c,  format, args , { .align = Gfx::TextAlign::centre });
         }
 
         auto skin = ObjectManager::get<InterfaceSkinObject>();

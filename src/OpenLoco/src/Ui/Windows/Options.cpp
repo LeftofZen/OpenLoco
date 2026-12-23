@@ -2574,7 +2574,7 @@ namespace OpenLoco::Ui::Windows::Options
             args.push(value);
 
             auto point = Point(widget.left + 1, widget.top + 1);
-            tr.drawStringLeft(point, Colour::black, StringIds::black_stringid, args);
+            tr.drawString(point, Colour::black,  StringIds::black_stringid, args );
         }
 
         // 0x004C1282

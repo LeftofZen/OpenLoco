@@ -1254,7 +1254,7 @@ namespace OpenLoco::Ui::Windows::Construction::Station
             FormatArguments args{};
             args.push<uint32_t>(cState.stationCost);
 
-            tr.drawStringCentred(point, Colour::black, StringIds::build_cost, args);
+            tr.drawString(point, Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::centre });
         }
 
         xPos = 3;
@@ -1288,14 +1288,14 @@ namespace OpenLoco::Ui::Windows::Construction::Station
         // Draw new station name
         auto origin = Point(xPos, yPos);
         width = self.width - 4;
-        tr.drawStringCentredClipped(origin, width, Colour::black, StringIds::new_station_buffer, args);
+        tr.drawString(origin, Colour::black,  StringIds::new_station_buffer, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
 
         xPos = 2;
         yPos = self.widgets[widx::image].bottom + 29;
 
         // Catchment area cargo acceptance list
         origin = Point(xPos, yPos);
-        origin = tr.drawStringLeft(origin, Colour::black, StringIds::catchment_area_accepts);
+        origin = tr.drawString(origin, Colour::black,  StringIds::catchment_area_accepts );
 
         // Indent cargo list compared to the header
         origin.x = 14;
@@ -1316,14 +1316,14 @@ namespace OpenLoco::Ui::Windows::Construction::Station
                 args.push(cargoObj->name);
 
                 auto width = self.width - 12 - 10;
-                tr.drawStringLeftClipped(origin + Point{ 12, 1 }, width, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(origin + Point{ 12, 1 }, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
                 origin.y += 11;
             }
         };
 
         if (cState.constructingStationAcceptedCargoTypes == 0)
         {
-            tr.drawStringLeft(origin, Colour::black, StringIds::catchment_area_nothing);
+            tr.drawString(origin, Colour::black,  StringIds::catchment_area_nothing );
             origin.y += 11;
         }
         else
@@ -1333,7 +1333,7 @@ namespace OpenLoco::Ui::Windows::Construction::Station
 
         // Catchment area cargo production list
         origin.x = 2;
-        origin = tr.drawStringLeft(origin, Colour::black, StringIds::catchment_area_produces);
+        origin = tr.drawString(origin, Colour::black,  StringIds::catchment_area_produces );
 
         // Indent cargo list compared to the header
         origin.x = 14;
@@ -1341,7 +1341,7 @@ namespace OpenLoco::Ui::Windows::Construction::Station
 
         if (cState.constructingStationProducedCargoTypes == 0)
         {
-            tr.drawStringLeft(origin, Colour::black, StringIds::catchment_area_nothing);
+            tr.drawString(origin, Colour::black,  StringIds::catchment_area_nothing );
             origin.y = 11;
         }
         else

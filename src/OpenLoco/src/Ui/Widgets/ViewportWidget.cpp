@@ -27,7 +27,7 @@ namespace OpenLoco::Ui::Widgets
         int width = widget.right - widget.left - 2;
 
         auto tr = Gfx::TextRenderer(drawingCtx);
-        tr.drawStringLeftClipped(point, width, colour, widget.text, formatArgs);
+        tr.drawString(point, colour,  widget.text, formatArgs , { .wrap = Gfx::TextWrapMode::clip, .width = width });
     }
 
     static void drawViewports(Gfx::DrawingContext& drawingCtx, const Widget& widget, const WidgetState& widgetState)

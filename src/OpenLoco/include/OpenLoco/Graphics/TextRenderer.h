@@ -7,6 +7,7 @@
 #include "Types.hpp"
 #include <OpenLoco/Engine/Ui/Rect.hpp>
 #include <cstdint>
+#include <string>
 
 namespace OpenLoco::Gfx
 {
@@ -23,6 +24,56 @@ namespace OpenLoco::Gfx
     };
     OPENLOCO_ENABLE_ENUM_OPERATORS(TextDrawFlags);
 
+    enum class TextAlign : uint8_t
+    {
+        left = 0,
+        centre,
+        right,
+    };
+
+    enum class TextWrapMode : uint8_t
+    {
+        none = 0,
+        wrap,
+        clip,
+    };
+
+    enum class TextMeasureMode : uint8_t
+    {
+        width = 0,
+        maxWidth,
+        newLinedWidth,
+        wrap,
+        clip,
+    };
+
+    struct TextDrawOptions
+    {
+        TextAlign align{ TextAlign::left };
+        TextWrapMode wrap{ TextWrapMode::none };
+        int32_t width{};
+        bool underline{};
+        bool preWrapped{};
+        int32_t lineCount{};
+        const int8_t* yOffsets{};
+        bool ticker{};
+        int32_t tickerLines{};
+        int32_t tickerCharacters{};
+    };
+
+    struct TextMeasureOptions
+    {
+        TextMeasureMode mode{ TextMeasureMode::width };
+        int32_t width{};
+    };
+
+    struct TextMetrics
+    {
+        uint16_t width{};
+        uint16_t maxWidth{};
+        uint16_t lineCount{};
+    };
+
     class TextRenderer
     {
         DrawingContext& _ctx;
@@ -36,94 +87,81 @@ namespace OpenLoco::Gfx
 
         void setCurrentFont(Font base);
 
-        int16_t clipString(int16_t width, char* string) const;
-        static int16_t clipString(Font font, int16_t width, char* string);
-
-        uint16_t getStringWidth(const char* buffer) const;
-        static uint16_t getStringWidth(Font base, const char* buffer);
-
-        uint16_t getMaxStringWidth(const char* buffer) const;
-        static uint16_t getMaxStringWidth(Font font, const char* buffer);
-
-        uint16_t getStringWidthNewLined(const char* buffer) const;
-        static uint16_t getStringWidthNewLined(Font font, const char* buffer);
-
-        std::pair<uint16_t, uint16_t> wrapString(char* buffer, uint16_t stringWidth) const;
-        static std::pair<uint16_t, uint16_t> wrapString(Font font, char* buffer, uint16_t stringWidth);
-
         static uint16_t getLineHeight(Font font);
         static uint16_t getSmallerLineHeight(Font font);
 
         Ui::Point drawString(
             Ui::Point origin,
             AdvancedColour colour,
-            const char* str);
+            const char* str,
+            const TextDrawOptions& options = {});
 
-        Ui::Point drawStringLeft(
+        Ui::Point drawString(
+            Ui::Point origin,
+            AdvancedColour colour,
+            char* str,
+            const TextDrawOptions& options = {});
+
+        Ui::Point drawString(
             Ui::Point origin,
             AdvancedColour colour,
             StringId stringId,
-            FormatArgumentsView args = {});
+            FormatArgumentsView args = {},
+            const TextDrawOptions& options = {});
 
-        Ui::Point drawStringLeftClipped(
-            Ui::Point origin,
-            uint16_t width,
-            AdvancedColour colour,
-            StringId stringId,
-            FormatArgumentsView args = {});
-
-        Ui::Point drawStringLeftUnderline(
+        Ui::Point drawString(
             Ui::Point origin,
             AdvancedColour colour,
             StringId stringId,
-            FormatArgumentsView args = {});
+            const TextDrawOptions& options);
 
-        Ui::Point drawStringLeftWrapped(
+        Ui::Point drawString(
             Ui::Point origin,
-            uint16_t width,
             AdvancedColour colour,
+            std::string& str,
+            const TextDrawOptions& options = {});
+
+        Ui::Point drawString(
+            Ui::Point origin,
+            AdvancedColour colour,
+            const std::string& str,
+            const TextDrawOptions& options = {});
+
+        Ui::Point drawString(
+            Ui::Point origin,
+            AdvancedColour colour,
+            std::string&& str,
+            const TextDrawOptions& options = {});
+
+        static TextMetrics measureString(
+            Font font,
+            const char* str,
+            const TextMeasureOptions& options = {});
+
+        static TextMetrics measureString(
+            Font font,
+            char* str,
+            const TextMeasureOptions& options = {});
+
+        static TextMetrics measureString(
+            Font font,
             StringId stringId,
-            FormatArgumentsView args = {});
+            FormatArgumentsView args = {},
+            const TextMeasureOptions& options = {});
 
-        Ui::Point drawStringCentred(
-            Ui::Point origin,
-            AdvancedColour colour,
-            StringId stringId,
-            FormatArgumentsView args = {});
+        static TextMetrics measureString(
+            Font font,
+            std::string& str,
+            const TextMeasureOptions& options = {});
 
-        Ui::Point drawStringCentredClipped(
-            Ui::Point origin,
-            uint16_t width,
-            AdvancedColour colour,
-            StringId stringId,
-            FormatArgumentsView args = {});
+        static TextMetrics measureString(
+            Font font,
+            const std::string& str,
+            const TextMeasureOptions& options = {});
 
-        Ui::Point drawStringCentredRaw(
-            Ui::Point origin,
-            uint16_t linebreakCount,
-            AdvancedColour colour,
-            const char* wrappedStr);
-
-        Ui::Point drawStringCentredWrapped(
-            Ui::Point origin,
-            uint16_t width,
-            AdvancedColour colour,
-            StringId stringId,
-            FormatArgumentsView args = {});
-
-        Ui::Point drawStringRight(
-            Ui::Point origin,
-            AdvancedColour colour,
-            StringId stringId,
-            FormatArgumentsView args = {});
-
-        Ui::Point drawStringRightUnderline(
-            Ui::Point origin,
-            AdvancedColour colour,
-            StringId stringId,
-            FormatArgumentsView args = {});
-
-        void drawStringYOffsets(Ui::Point loc, AdvancedColour colour, const char* str, const int8_t* yOffsets);
-        void drawStringTicker(Ui::Point origin, StringId stringId, Colour colour, uint8_t numLinesToDisplay, uint16_t numCharactersToDisplay, uint16_t width);
+        static TextMetrics measureString(
+            Font font,
+            std::string&& str,
+            const TextMeasureOptions& options = {});
     };
 }

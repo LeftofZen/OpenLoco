@@ -52,10 +52,10 @@ namespace OpenLoco::Gfx
         snprintf(&buffer[3], std::size(buffer) - 3, formatString, fps);
 
         // Draw text
-        const int stringWidth = tr.getStringWidth(buffer);
+        const int stringWidth = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  buffer , { .mode = Gfx::TextMeasureMode::width }).width;
         const bool inCentre = !Config::get().toolbarButtonsCentred;
         auto point = Ui::Point{ (inCentre ? (Ui::width() - stringWidth) / 2 : 4), 4 };
-        tr.drawString(point, Colour::black, buffer);
+        tr.drawString(point, Colour::black,  buffer );
 
         // Make area dirty so the text doesn't get drawn over the last
         invalidateRegion(point.x, point.y, point.x + stringWidth, point.y + 16);

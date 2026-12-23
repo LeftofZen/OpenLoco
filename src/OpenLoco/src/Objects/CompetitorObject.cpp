@@ -34,7 +34,7 @@ namespace OpenLoco
             args.push<uint16_t>(intelligence);
             args.push(aiRatingToLevel(intelligence));
 
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::company_details_intelligence, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::company_details_intelligence, args );
             rowPosition.y += kDescriptionRowHeight;
         }
         {
@@ -42,7 +42,7 @@ namespace OpenLoco
             args.push<uint16_t>(aggressiveness);
             args.push(aiRatingToLevel(aggressiveness));
 
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::company_details_aggressiveness, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::company_details_aggressiveness, args );
             rowPosition.y += kDescriptionRowHeight;
         }
         {
@@ -50,7 +50,7 @@ namespace OpenLoco
             args.push<uint16_t>(competitiveness);
             args.push(aiRatingToLevel(competitiveness));
 
-            tr.drawStringLeft(rowPosition, Colour::black, StringIds::company_details_competitiveness, args);
+            tr.drawString(rowPosition, Colour::black,  StringIds::company_details_competitiveness, args );
         }
     }
 

@@ -557,7 +557,7 @@ namespace OpenLoco::Ui::Windows::Construction::Overhead
             auto tr = Gfx::TextRenderer(drawingCtx);
 
             auto point = Point(69, self.widgets[widx::image].bottom + 4);
-            tr.drawStringCentred(point, Colour::black, StringIds::build_cost, args);
+            tr.drawString(point, Colour::black,  StringIds::build_cost, args , { .align = Gfx::TextAlign::centre });
         }
     }
 

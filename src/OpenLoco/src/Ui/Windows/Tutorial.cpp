@@ -80,10 +80,10 @@ namespace OpenLoco::Ui::Windows::Tutorial
 
         auto& widget = self.widgets[widx::frame];
         auto point = Point(widget.midX(), widget.top + 4);
-        tr.drawStringCentred(point, Colour::black, StringIds::tutorial_text, args);
+        tr.drawString(point, Colour::black,  StringIds::tutorial_text, args , { .align = Gfx::TextAlign::centre });
 
         point.y += 10;
-        tr.drawStringCentred(point, Colour::black, StringIds::tutorial_control);
+        tr.drawString(point, Colour::black,  StringIds::tutorial_control , { .align = Gfx::TextAlign::centre });
     }
 
     static constexpr WindowEventList kEvents = {

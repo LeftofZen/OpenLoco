@@ -154,7 +154,7 @@ namespace OpenLoco::TownManager
                 continue;
             }
 
-            if (Gfx::TextRenderer::getStringWidth(Gfx::Font::medium_bold, buffer) > 200)
+            if (Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  buffer , { .mode = Gfx::TextMeasureMode::width }).width > 200)
             {
                 continue;
             }

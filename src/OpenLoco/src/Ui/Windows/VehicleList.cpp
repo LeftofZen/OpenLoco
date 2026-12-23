@@ -696,7 +696,7 @@ namespace OpenLoco::Ui::Windows::VehicleList
                 // Draw status
                 yPos += 2;
                 auto point = Point(statusHeader.left + 1, yPos);
-                tr.drawStringLeftClipped(point, statusHeader.width() - 2, AdvancedColour(Colour::black).outline(), format, args);
+                tr.drawString(point, AdvancedColour(Colour::black).outline(),  format, args , { .wrap = Gfx::TextWrapMode::clip, .width = statusHeader.width() - 2 });
             }
 
             // Vehicle profit
@@ -712,7 +712,7 @@ namespace OpenLoco::Ui::Windows::VehicleList
 
                 auto args = FormatArguments::common(profit);
                 auto point = Point(profitHeader.left + 1, yPos);
-                tr.drawStringLeftClipped(point, profitHeader.width() - 2, AdvancedColour(Colour::black).outline(), format, args);
+                tr.drawString(point, AdvancedColour(Colour::black).outline(),  format, args , { .wrap = Gfx::TextWrapMode::clip, .width = profitHeader.width() - 2 });
             }
 
             // Vehicle age
@@ -727,7 +727,7 @@ namespace OpenLoco::Ui::Windows::VehicleList
 
                 auto args = FormatArguments::common(age);
                 auto point = Point(ageHeader.left + 1, yPos);
-                tr.drawStringLeftClipped(point, ageHeader.width() - 2, AdvancedColour(Colour::black).outline(), format, args);
+                tr.drawString(point, AdvancedColour(Colour::black).outline(),  format, args , { .wrap = Gfx::TextWrapMode::clip, .width = ageHeader.width() - 2 });
             }
 
             // Vehicle reliability
@@ -736,7 +736,7 @@ namespace OpenLoco::Ui::Windows::VehicleList
                 int16_t reliability = vehicle.veh2->reliability;
                 auto args = FormatArguments::common(reliability);
                 auto point = Point(reliabilityHeader.left + 1, yPos);
-                tr.drawStringLeftClipped(point, reliabilityHeader.width() - 2, AdvancedColour(Colour::black).outline(), StringIds::vehicle_list_reliability, args);
+                tr.drawString(point, AdvancedColour(Colour::black).outline(),  StringIds::vehicle_list_reliability, args , { .wrap = Gfx::TextWrapMode::clip, .width = reliabilityHeader.width() - 2 });
             }
 
             yPos += self.rowHeight - 2;

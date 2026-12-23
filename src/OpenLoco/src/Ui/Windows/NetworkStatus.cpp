@@ -116,7 +116,7 @@ namespace OpenLoco::Ui::Windows::NetworkStatus
         auto origin = Point(self.width / 2, self.height / 2);
         auto width = self.width;
 
-        tr.drawStringCentredClipped(origin, width, Colour::black, StringIds::buffer_1250);
+        tr.drawString(origin, Colour::black,  StringIds::buffer_1250 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
     }
 
     static constexpr WindowEventList kEvents = {

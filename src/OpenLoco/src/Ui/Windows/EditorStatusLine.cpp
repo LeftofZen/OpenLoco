@@ -49,7 +49,7 @@ namespace OpenLoco::Ui::Windows::EditorStatusLine
 
         auto tr = Gfx::TextRenderer(drawingCtx);
         auto stepStringId = EditorController::getCurrentStepString();
-        tr.drawStringCentred(point, self.getColour(WindowColour::tertiary).opaque().outline(), stepStringId);
+        tr.drawString(point, self.getColour(WindowColour::tertiary).opaque().outline(),  stepStringId , { .align = Gfx::TextAlign::centre });
     }
 
     static constexpr WindowEventList kEvents = {

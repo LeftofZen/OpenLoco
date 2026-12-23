@@ -989,7 +989,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
             args.push<StringId>(StringIds::buffer_1250);
 
             auto point = Point(18, height - kDescriptionRowHeight * 3 - 4);
-            tr.drawStringLeft(point, Colour::black, StringIds::object_selection_filename, args);
+            tr.drawString(point, Colour::black,  StringIds::object_selection_filename, args );
         }
 
         drawingCtx.popClip();
@@ -1013,7 +1013,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
 
         // Draw search box input buffer
         Ui::Point position = { inputSession.xOffset, 1 };
-        tr.drawStringLeft(position, Colour::black, StringIds::black_stringid, args);
+        tr.drawString(position, Colour::black,  StringIds::black_stringid, args );
 
         // Draw search box cursor, blinking
         if (Input::isFocused(self.type, self.number, widx::textInput) && (inputSession.cursorFrame % 32) < 16)
@@ -1021,7 +1021,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
             // We draw the string again to figure out where the cursor should go; position.x will be adjusted
             textBuffer[inputSession.cursorPosition] = '\0';
             position = { inputSession.xOffset, 1 };
-            position = tr.drawStringLeft(position, Colour::black, StringIds::black_stringid, args);
+            position = tr.drawString(position, Colour::black,  StringIds::black_stringid, args );
             drawingCtx.fillRect(position.x, position.y, position.x, position.y + 9, Colours::getShade(self.getColour(WindowColour::secondary).c(), 9), Gfx::RectFlags::none);
         }
 
@@ -1086,7 +1086,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
 
         {
             auto point = Point(3, self.height - 12);
-            tr.drawStringLeft(point, Colour::black, StringIds::num_selected_num_max, args);
+            tr.drawString(point, Colour::black,  StringIds::num_selected_num_max, args );
         }
 
         if (self.rowHover == -1)
@@ -1124,7 +1124,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
             strncpy(buffer, ObjectManager::getObjectInIndex(self.rowHover)._name.c_str(), 510);
 
             auto point = Point(x, y);
-            tr.drawStringCentredClipped(point, width, Colour::black, StringIds::buffer_2039);
+            tr.drawString(point, Colour::black,  StringIds::buffer_2039 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
 
         {
@@ -1219,7 +1219,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
 
                 static constexpr char strCheckmark[] = "\xAC";
                 auto point = Point(x, y);
-                tr.drawString(point, checkColour, strCheckmark);
+                tr.drawString(point, checkColour,  strCheckmark );
             }
 
             char buffer[512]{};
@@ -1228,7 +1228,7 @@ namespace OpenLoco::Ui::Windows::ObjectSelectionWindow
             tr.setCurrentFont(Gfx::Font::medium_bold);
 
             auto point = Point(15, y);
-            tr.drawString(point, Colour::black, buffer);
+            tr.drawString(point, Colour::black,  buffer );
             y += kRowHeight;
         }
     }

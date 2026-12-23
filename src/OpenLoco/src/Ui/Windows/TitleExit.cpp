@@ -55,7 +55,7 @@ namespace OpenLoco::Ui::Windows::TitleExit
     static void prepareDraw(Ui::Window& self)
     {
         auto exitString = StringManager::getString(StringIds::title_exit_game);
-        self.width = Gfx::TextRenderer::getStringWidthNewLined(Gfx::Font::medium_bold, exitString) + 10;
+        self.width = Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  exitString , { .mode = Gfx::TextMeasureMode::newLinedWidth }).maxWidth + 10;
 
         self.x = Ui::width() - self.width;
         self.widgets[widx::exit_button].right = self.width;
@@ -72,7 +72,7 @@ namespace OpenLoco::Ui::Windows::TitleExit
         int16_t x = window.width / 2;
         int16_t y = window.widgets[widx::exit_button].top + 8;
         Ui::Point origin = { x, y };
-        tr.drawStringCentredWrapped(origin, window.width, Colour::black, StringIds::title_exit_game);
+        tr.drawString(origin, Colour::black,  StringIds::title_exit_game , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = window.width });
     }
 
     // 0x00439268

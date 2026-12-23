@@ -98,7 +98,7 @@ namespace OpenLoco::Ui::Windows::ObjectLoadError
         // Draw explanatory text
         auto point = Point(3, 19);
         auto tr = Gfx::TextRenderer(drawingCtx);
-        tr.drawStringLeftWrapped(point, self.width - 6, self.getColour(WindowColour::secondary), StringIds::objectErrorExplanation);
+        tr.drawString(point, self.getColour(WindowColour::secondary),  StringIds::objectErrorExplanation , { .wrap = Gfx::TextWrapMode::wrap, .width = self.width - 6 });
     }
 
     static StringId objectTypeToString(ObjectType type)
@@ -226,7 +226,7 @@ namespace OpenLoco::Ui::Windows::ObjectLoadError
 
             // Draw object name
             namePos.y = y;
-            tr.drawStringLeft(namePos, window.getColour(WindowColour::secondary), textColourId, args);
+            tr.drawString(namePos, window.getColour(WindowColour::secondary),  textColourId, args );
 
             // Copy object checksum to buffer
             const auto checksum = fmt::format("{:08X}", header.checksum);
@@ -235,7 +235,7 @@ namespace OpenLoco::Ui::Windows::ObjectLoadError
 
             // Draw object checksum
             checksumPos.y = y;
-            tr.drawStringLeft(checksumPos, window.getColour(WindowColour::secondary), textColourId, args);
+            tr.drawString(checksumPos, window.getColour(WindowColour::secondary),  textColourId, args );
 
             // Prepare object type for drawing
             args.rewind();
@@ -243,7 +243,7 @@ namespace OpenLoco::Ui::Windows::ObjectLoadError
 
             // Draw object type
             typePos.y = y;
-            tr.drawStringLeftWrapped(typePos, typeWidth, window.getColour(WindowColour::secondary), textColourId, args);
+            tr.drawString(typePos, window.getColour(WindowColour::secondary),  textColourId, args , { .wrap = Gfx::TextWrapMode::wrap, .width = typeWidth });
 
             y += kRowHeight;
         }

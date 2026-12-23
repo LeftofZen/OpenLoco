@@ -227,7 +227,7 @@ namespace OpenLoco::Ui::Windows::CompanyInfoPanel
             args.push(playerCompany->cash.var_04);
 
             auto point = Point(x, frame.top + 2);
-            tr.drawStringCentred(point, colour, companyValueString, args);
+            tr.drawString(point, colour,  companyValueString, args , { .align = Gfx::TextAlign::centre });
         }
 
         {
@@ -252,7 +252,7 @@ namespace OpenLoco::Ui::Windows::CompanyInfoPanel
             args.push(playerCompany->performanceIndex);
 
             auto point = Point(x, frame.top + 14);
-            tr.drawStringCentred(point, colour, performanceString, args);
+            tr.drawString(point, colour,  performanceString, args , { .align = Gfx::TextAlign::centre });
         }
     }
 

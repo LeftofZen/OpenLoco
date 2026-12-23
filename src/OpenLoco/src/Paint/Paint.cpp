@@ -1135,7 +1135,7 @@ namespace OpenLoco::Paint
             Ui::WindowManager::setWindowColours(Ui::WindowColour::primary, AdvancedColour(static_cast<Colour>(psString->colour)));
             Ui::WindowManager::setWindowColours(Ui::WindowColour::secondary, AdvancedColour(static_cast<Colour>(psString->colour)));
 
-            tr.drawStringYOffsets(loc, Colour::black, buffer, psString->yOffsets);
+            tr.drawString(loc, Colour::black,  buffer , { .yOffsets = psString->yOffsets });
         }
     }
 

@@ -241,13 +241,13 @@ namespace OpenLoco::Ui::Windows::ScenarioOptions
             Common::draw(window, drawingCtx);
 
             auto point = Point(5, widgets[widx::check_time_limit].bottom + 10);
-            tr.drawStringLeft(point, Colour::black, StringIds::challenge_label);
+            tr.drawString(point, Colour::black,  StringIds::challenge_label );
 
             FormatArguments args{};
             OpenLoco::Scenario::formatChallengeArguments(Scenario::getObjective(), Scenario::getObjectiveProgress(), args);
 
             point.y += 10;
-            tr.drawStringLeftWrapped(point, window.width - 10, Colour::black, StringIds::challenge_value, args);
+            tr.drawString(point, Colour::black,  StringIds::challenge_value, args , { .wrap = Gfx::TextWrapMode::wrap, .width = window.width - 10 });
         }
 
         static constexpr StringId objectiveTypeLabelIds[] = {
@@ -1102,7 +1102,7 @@ namespace OpenLoco::Ui::Windows::ScenarioOptions
                 int16_t width = widgets[widx::change_name_btn].left - 20;
 
                 auto point = Point(xPos, yPos);
-                tr.drawStringLeftClipped(point, width, Colour::black, StringIds::scenario_name_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::scenario_name_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
             }
 
             {
@@ -1110,7 +1110,7 @@ namespace OpenLoco::Ui::Windows::ScenarioOptions
                 int16_t yPos = widgets[widx::scenario_group].top + 1;
 
                 auto point = Point(xPos, yPos);
-                tr.drawStringLeft(point, Colour::black, StringIds::scenario_group);
+                tr.drawString(point, Colour::black,  StringIds::scenario_group );
             }
 
             {
@@ -1118,7 +1118,7 @@ namespace OpenLoco::Ui::Windows::ScenarioOptions
                 int16_t yPos = widgets[widx::change_details_btn].top + 1;
 
                 auto point = Point(xPos, yPos);
-                tr.drawStringLeft(point, Colour::black, StringIds::scenario_details);
+                tr.drawString(point, Colour::black,  StringIds::scenario_details );
             }
 
             {
@@ -1138,7 +1138,7 @@ namespace OpenLoco::Ui::Windows::ScenarioOptions
 
                 auto& target = window.widgets[widx::change_details_btn];
                 auto point = Point(16, 12 + target.top);
-                tr.drawStringLeftWrapped(point, target.left - 26, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::wrap, .width = target.left - 26 });
             }
         }
 

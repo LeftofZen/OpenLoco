@@ -519,7 +519,7 @@ namespace OpenLoco::Ui::Windows::NewsWindow
                 case MessageItemArgumentType::vehicleTab:
                 {
                     auto tr = Gfx::TextRenderer(drawingCtx);
-                    tr.drawStringCentredClipped(origin, width, Colour::black, StringIds::black_tiny_font, args);
+                    tr.drawString(origin, Colour::black,  StringIds::black_tiny_font, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
                     break;
                 }
 
@@ -558,7 +558,7 @@ namespace OpenLoco::Ui::Windows::NewsWindow
             int16_t y = 38;
             Ui::Point origin = { x, y };
 
-            tr.drawStringCentredWrapped(origin, 352, Colour::black, StringIds::buffer_2039);
+            tr.drawString(origin, Colour::black,  StringIds::buffer_2039 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = 352 });
 
             x = 1;
             y = 1;
@@ -567,7 +567,7 @@ namespace OpenLoco::Ui::Windows::NewsWindow
             auto argsBuf = FormatArgumentsBuffer{};
             auto args = FormatArguments{ argsBuf };
             args.push(news->date);
-            tr.drawStringLeft(origin, Colour::black, StringIds::news_date, args);
+            tr.drawString(origin, Colour::black,  StringIds::news_date, args );
 
             drawNewsSubjectImages(self, drawingCtx, news);
         }
@@ -638,7 +638,7 @@ namespace OpenLoco::Ui::Windows::NewsWindow
             int16_t y = 38;
             Ui::Point origin = { x, y };
 
-            tr.drawStringCentredWrapped(origin, 352, Colour::black, StringIds::buffer_2039);
+            tr.drawString(origin, Colour::black,  StringIds::buffer_2039 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = 352 });
 
             origin.x = 4;
             origin.y = 5;
@@ -646,7 +646,7 @@ namespace OpenLoco::Ui::Windows::NewsWindow
             auto argsBuf = FormatArgumentsBuffer{};
             auto args = FormatArguments{ argsBuf };
             args.push(news->date);
-            tr.drawStringLeft(origin, Colour::black, StringIds::news_date, args);
+            tr.drawString(origin, Colour::black,  StringIds::news_date, args );
 
             drawNewsSubjectImages(self, drawingCtx, news);
 
@@ -685,7 +685,7 @@ namespace OpenLoco::Ui::Windows::NewsWindow
             int16_t y = 17;
             Ui::Point origin = { x, y };
 
-            tr.drawStringCentredWrapped(origin, 338, Colour::black, StringIds::buffer_2039);
+            tr.drawString(origin, Colour::black,  StringIds::buffer_2039 , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::wrap, .width = 338 });
 
             const auto& mtd = getMessageTypeDescriptor(news->type);
             if (mtd.hasFlag(MessageTypeFlags::hasFirstItem))

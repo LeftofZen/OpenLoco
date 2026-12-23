@@ -77,7 +77,7 @@ namespace OpenLoco
         auto defaultWidth = Gfx::getCharacterWidth(Gfx::Font::large, U'£');
         Gfx::setCharacterWidth(Gfx::Font::large, U'£', currencyElement->width + 1);
 
-        tr.drawStringCentred(Ui::Point(x, y - 9), Colour::black, StringIds::object_currency_big_font);
+        tr.drawString(Ui::Point(x, y - 9), Colour::black,  StringIds::object_currency_big_font , { .align = Gfx::TextAlign::centre });
 
         Gfx::setCharacterWidth(Gfx::Font::large, U'£', defaultWidth);
         *defaultElement = backupElement;

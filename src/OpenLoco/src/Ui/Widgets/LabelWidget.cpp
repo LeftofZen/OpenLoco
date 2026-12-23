@@ -41,7 +41,7 @@ namespace OpenLoco::Ui::Widgets
             {
                 char buffer[512]{};
                 StringManager::formatString(buffer, std::size(buffer), widget.text, formatArgs);
-                const auto stringWidth = tr.getStringWidthNewLined(buffer);
+                const auto stringWidth = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  buffer , { .mode = Gfx::TextMeasureMode::newLinedWidth }).maxWidth;
                 return size.width - stringWidth - 1;
             }
             assert(false);
@@ -55,15 +55,15 @@ namespace OpenLoco::Ui::Widgets
 
         if (widget.contentAlign == ContentAlign::left)
         {
-            tr.drawStringLeftClipped(Point(x, y), width, colour, widget.text, formatArgs);
+            tr.drawString(Point(x, y), colour,  widget.text, formatArgs , { .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
         else if (widget.contentAlign == ContentAlign::center)
         {
-            tr.drawStringCentredClipped(Point(x, y), width, colour, widget.text, formatArgs);
+            tr.drawString(Point(x, y), colour,  widget.text, formatArgs , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
         else if (widget.contentAlign == ContentAlign::right)
         {
-            tr.drawStringLeftClipped(Point(x, y), width, colour, widget.text, formatArgs);
+            tr.drawString(Point(x, y), colour,  widget.text, formatArgs , { .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
     }
 }

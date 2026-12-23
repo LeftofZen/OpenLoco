@@ -404,7 +404,7 @@ namespace OpenLoco::Vehicles::OrderManager
 
             auto [loc, str] = generateOrderUiStringAndLoc(order->getOffset(), i);
             const auto pos = World::gameToScreen(loc, Ui::WindowManager::getCurrentRotation());
-            auto stringWidth = Gfx::TextRenderer::getStringWidth(Gfx::Font::medium_bold, str.c_str());
+            auto stringWidth = Gfx::TextRenderer::measureString(Gfx::Font::medium_bold, str, { .mode = Gfx::TextMeasureMode::width }).width;
             for (auto level = ZoomLevel::min; level <= ZoomLevel::max; ++level)
             {
                 const auto zoom = ZoomLevel{ level };

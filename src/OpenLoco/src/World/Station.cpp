@@ -959,7 +959,7 @@ namespace OpenLoco
         auto tr = Gfx::TextRenderer(drawingCtx);
         tr.setCurrentFont(kZoomToStationFonts[zoom.index()]);
         auto point = topLeft + Point(borderImages.width, 0);
-        tr.drawString(point, Colour::black, buffer);
+        tr.drawString(point, Colour::black,  buffer );
     }
 
     // 0x0048DCA5
@@ -987,7 +987,7 @@ namespace OpenLoco
             const auto vpPos = World::gameToScreen(labelCenter, WindowManager::getCurrentRotation());
 
             const auto font = kZoomToStationFonts[index];
-            const auto width = Gfx::TextRenderer::getStringWidth(font, buffer) + kZoomToStationBorder[index].width * 2;
+            const auto width = Gfx::TextRenderer::measureString(font,  buffer , { .mode = Gfx::TextMeasureMode::width }).width + kZoomToStationBorder[index].width * 2;
             const auto height = kZoomToStationBorder[index].height;
 
             const auto [zoomWidth, zoomHeight] = WindowToViewport::scaleTransform(Ui::Point(width, height), virtualVp);

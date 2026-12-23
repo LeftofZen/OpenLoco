@@ -132,13 +132,13 @@ namespace OpenLoco::Ui::Windows::ToolTip
         StringManager::formatString(_text, stringId, args);
 
         const auto font = Gfx::Font::medium_bold;
-        int16_t strWidth = Gfx::TextRenderer::getStringWidthNewLined(font, _text);
+        int16_t strWidth = Gfx::TextRenderer::measureString(font,  _text , { .mode = Gfx::TextMeasureMode::newLinedWidth }).maxWidth;
         strWidth = std::min<int16_t>(strWidth, 196);
 
-        auto [wrappedWidth, breakCount] = Gfx::TextRenderer::wrapString(font, _text, strWidth + 1);
-        _lineBreakCount = breakCount;
+        const auto metrics = Gfx::TextRenderer::measureString(font,  _text , { .mode = Gfx::TextMeasureMode::wrap, .width = static_cast<int16_t>(strWidth + 1) });
+        _lineBreakCount = metrics.lineCount - 1;
 
-        int width = wrappedWidth + 3;
+        int width = metrics.maxWidth + 3;
         int height = (_lineBreakCount + 1) * 10 + 4;
         int x, y;
 
@@ -251,7 +251,7 @@ namespace OpenLoco::Ui::Windows::ToolTip
         drawingCtx.drawRect(width - 1 - 1, height - 1 - 1, 1, 1, enumValue(ExtColour::unk2E), Gfx::RectFlags::transparent);
 
         auto point = Point(((width + 1) / 2) - 1, 1);
-        tr.drawStringCentredRaw(point, _lineBreakCount, Colour::black, _text);
+        tr.drawString(point, Colour::black,  _text , { .align = Gfx::TextAlign::centre, .preWrapped = true, .lineCount = _lineBreakCount + 1 });
     }
 
     // 0x004C94F7

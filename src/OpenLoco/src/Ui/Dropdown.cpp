@@ -250,11 +250,12 @@ namespace OpenLoco::Ui::Dropdown
 
             tr.setCurrentFont(Gfx::Font::medium_bold);
 
-            tr.clipString(width, _byte_112CC04);
+            // Clipping mutates the buffer in place
+            (void)Gfx::TextRenderer::measureString(tr.getCurrentFont(),  _byte_112CC04 , { .mode = Gfx::TextMeasureMode::clip, .width = width });
 
             tr.setCurrentFont(Gfx::Font::m1);
 
-            tr.drawString(Point(x, y), colour, _byte_112CC04);
+            tr.drawString(Point(x, y), colour,  _byte_112CC04 );
         }
 
         // 0x004CD00E
@@ -429,7 +430,7 @@ namespace OpenLoco::Ui::Dropdown
 
                 StringManager::formatString(_byte_112CC04, _dropdownItemFormats[itemCount], args);
 
-                auto stringWidth = Gfx::TextRenderer::getMaxStringWidth(Gfx::Font::medium_bold, _byte_112CC04);
+                auto stringWidth = Gfx::TextRenderer::measureString(Gfx::Font::medium_bold,  _byte_112CC04 , { .mode = Gfx::TextMeasureMode::maxWidth }).maxWidth;
 
                 maxStringWidth = std::max(maxStringWidth, stringWidth);
             }

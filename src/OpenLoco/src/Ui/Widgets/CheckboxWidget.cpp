@@ -29,7 +29,7 @@ namespace OpenLoco::Ui::Widgets
             }
 
             tr.setCurrentFont(widget.font);
-            tr.drawString(Ui::Point{}, colour.opaque(), strCheckmark);
+            tr.drawString(Ui::Point{}, colour.opaque(),  strCheckmark );
         }
     }
 
@@ -55,7 +55,7 @@ namespace OpenLoco::Ui::Widgets
         tr.setCurrentFont(widget.font);
 
         const auto width = widget.width() - kCheckMarkSize.width - kLabelMarginLeft;
-        tr.drawStringLeftClipped(Point{ kCheckMarkSize.width + kLabelMarginLeft, 0 }, width, colour, widget.text, formatArgs);
+        tr.drawString(Point{ kCheckMarkSize.width + kLabelMarginLeft, 0 }, colour,  widget.text, formatArgs , { .wrap = Gfx::TextWrapMode::clip, .width = width });
     }
 
     void Checkbox::draw(Gfx::DrawingContext& drawingCtx, const Widget& widget, const WidgetState& widgetState)

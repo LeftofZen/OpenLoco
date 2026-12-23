@@ -188,7 +188,7 @@ namespace OpenLoco::Ui::Windows::Town
             const auto& widget = self.widgets[widx::status_bar];
             const auto width = widget.width() - 1;
             auto point = Point(widget.left - 1, widget.top - 1);
-            tr.drawStringLeftClipped(point, width, Colour::black, StringIds::status_town_population, args);
+            tr.drawString(point, Colour::black,  StringIds::status_town_population, args , { .wrap = Gfx::TextWrapMode::clip, .width = width });
         }
 
         // 0x00499079
@@ -468,7 +468,7 @@ namespace OpenLoco::Ui::Windows::Town
                 drawingCtx.drawRect(xPos, yPos, 241, 1, Colours::getShade(self.getColour(WindowColour::secondary).c(), 4), Gfx::RectFlags::none);
 
                 auto point = Point(xPos, yPos - 6);
-                tr.drawStringRight(point, Colour::black, StringIds::population_graph_people, args);
+                tr.drawString(point, Colour::black,  StringIds::population_graph_people, args , { .align = Gfx::TextAlign::right });
 
                 yTick += 1000;
             }
@@ -491,7 +491,7 @@ namespace OpenLoco::Ui::Windows::Town
                         args.push(year);
 
                         auto point = Point(xPos, yPos);
-                        tr.drawStringCentred(point, Colour::black, StringIds::population_graph_year, args);
+                        tr.drawString(point, Colour::black,  StringIds::population_graph_year, args , { .align = Gfx::TextAlign::centre });
                     }
 
                     drawingCtx.drawRect(xPos, 11, 1, self.height - 66, Colours::getShade(self.getColour(WindowColour::secondary).c(), 4), Gfx::RectFlags::none);
@@ -593,7 +593,7 @@ namespace OpenLoco::Ui::Windows::Town
             Common::drawTabs(self, drawingCtx);
 
             auto point = Point(4, 46);
-            tr.drawStringLeft(point, Colour::black, StringIds::local_authority_ratings_transport_companies);
+            tr.drawString(point, Colour::black,  StringIds::local_authority_ratings_transport_companies );
 
             point.x += 4;
             point.y += 14;
@@ -636,7 +636,7 @@ namespace OpenLoco::Ui::Windows::Town
                 args.push(rating);
                 args.push(rank);
 
-                tr.drawStringLeftClipped(point, self.width - 12, Colour::black, StringIds::town_rating_company_percentage_rank, args);
+                tr.drawString(point, Colour::black,  StringIds::town_rating_company_percentage_rank, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 12 });
 
                 point.y += 10;
             }
@@ -645,7 +645,7 @@ namespace OpenLoco::Ui::Windows::Town
                 FormatArguments args{};
                 args.push(StringIds::town_not_served);
                 args.push(Common::getTownSizeName(town->size));
-                tr.drawStringLeftClipped(point, self.width - 12, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 12 });
                 point.y += 10;
             }
         }
@@ -721,7 +721,7 @@ namespace OpenLoco::Ui::Windows::Town
 
             auto point = Point(4, 46);
 
-            tr.drawStringLeft(point, Colour::black, StringIds::received_cargo);
+            tr.drawString(point, Colour::black,  StringIds::received_cargo );
 
             point.x += 4;
             point.y += 14;
@@ -759,7 +759,7 @@ namespace OpenLoco::Ui::Windows::Town
                     point = startPoint;
                 }
                 args.push<uint32_t>(town->monthlyCargoDelivered[cargoId]);
-                tr.drawStringLeftClipped(point, self.width - 12, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 12 });
                 point.y += 10;
             }
             if (cargoTypesDelivered == 0)
@@ -767,7 +767,7 @@ namespace OpenLoco::Ui::Windows::Town
                 FormatArguments args{};
                 args.push(StringIds::town_no_deliveries);
                 args.push(Common::getTownSizeName(town->size));
-                tr.drawStringLeftClipped(point, self.width - 12, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = self.width - 12 });
             }
         }
 

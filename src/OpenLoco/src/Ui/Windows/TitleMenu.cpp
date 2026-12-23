@@ -293,7 +293,7 @@ namespace OpenLoco::Ui::Windows::TitleMenu
                 string = StringIds::two_player_mode_connected;
             }
 
-            tr.drawStringCentredClipped(point, kWW - 4, Colour::black, string, args);
+            tr.drawString(point, Colour::black,  string, args , { .align = Gfx::TextAlign::centre, .wrap = Gfx::TextWrapMode::clip, .width = kWW - 4 });
         }
     }
 

@@ -429,7 +429,7 @@ namespace OpenLoco::Ui::Windows::Station
             Common::drawTabs(self, drawingCtx);
 
             const char* acceptedLabel = StringManager::getString(StringIds::accepted_cargo_separator);
-            auto labelWidth = tr.getStringWidth(acceptedLabel);
+            auto labelWidth = Gfx::TextRenderer::measureString(tr.getCurrentFont(),  acceptedLabel , { .mode = Gfx::TextMeasureMode::width }).width;
             auto origin = self.widgets[widx::status_bar].position() + Point{ labelWidth + 2, -1 };
 
             auto station = StationManager::get(StationId(self.number));
@@ -454,7 +454,7 @@ namespace OpenLoco::Ui::Windows::Station
             {
                 FormatArguments args{};
                 args.push(StringIds::cargo_nothing_accepted);
-                tr.drawStringLeft(origin + Point{ 0, 1 }, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(origin + Point{ 0, 1 }, Colour::black,  StringIds::black_stringid, args );
             }
         }
 
@@ -519,7 +519,7 @@ namespace OpenLoco::Ui::Windows::Station
                 // First, find out how wide the 'Accepted:' label is
                 const char* acceptedLabel = StringManager::getString(StringIds::accepted_cargo_separator);
                 const auto font = Gfx::Font::medium_bold;
-                const int16_t labelWidth = Gfx::TextRenderer::getStringWidthNewLined(font, acceptedLabel);
+                const int16_t labelWidth = Gfx::TextRenderer::measureString(font,  acceptedLabel , { .mode = Gfx::TextMeasureMode::newLinedWidth }).maxWidth;
 
                 // Now find out where we're pointing relative to the label
                 const auto mousePos = Input::getMouseLocation();
@@ -614,7 +614,7 @@ namespace OpenLoco::Ui::Windows::Station
                     }
 
                     auto point = Point(xPos, y);
-                    tr.drawStringRight(point, AdvancedColour(Colour::black).outline(), cargoStr, args);
+                    tr.drawString(point, AdvancedColour(Colour::black).outline(),  cargoStr, args , { .align = Gfx::TextAlign::right });
                     y += 10;
                 }
 
@@ -626,7 +626,7 @@ namespace OpenLoco::Ui::Windows::Station
                     args.push(originStation->town);
 
                     auto point = Point(xPos, y);
-                    tr.drawStringRight(point, AdvancedColour(Colour::black).outline(), StringIds::station_cargo_en_route_end, args);
+                    tr.drawString(point, AdvancedColour(Colour::black).outline(),  StringIds::station_cargo_en_route_end, args , { .align = Gfx::TextAlign::right });
                     y += 10;
                 }
 
@@ -646,7 +646,7 @@ namespace OpenLoco::Ui::Windows::Station
                 args.push(StringIds::nothing_waiting);
 
                 auto point = Point(1, 0);
-                tr.drawStringLeft(point, Colour::black, StringIds::black_stringid, args);
+                tr.drawString(point, Colour::black,  StringIds::black_stringid, args );
             }
         }
 
@@ -793,7 +793,7 @@ namespace OpenLoco::Ui::Windows::Station
                     auto args = FormatArguments{ argsBuf };
                     args.push(cargoObj->name);
 
-                    tr.drawStringLeftClipped(point, 98, Colour::black, StringIds::wcolour2_stringid, args);
+                    tr.drawString(point, Colour::black,  StringIds::wcolour2_stringid, args , { .wrap = Gfx::TextWrapMode::clip, .width = 98 });
                 }
 
                 auto rating = cargo.rating;
@@ -817,7 +817,7 @@ namespace OpenLoco::Ui::Windows::Station
                     auto args = FormatArguments{ argsBuf };
                     args.push(percent);
 
-                    tr.drawStringLeft(point, Colour::black, StringIds::station_cargo_rating_percent, args);
+                    tr.drawString(point, Colour::black,  StringIds::station_cargo_rating_percent, args );
                 }
 
                 point.y += 10;
@@ -1079,7 +1079,7 @@ namespace OpenLoco::Ui::Windows::Station
                     // Draw status
                     yPos += 2;
                     auto point = Point(1, yPos);
-                    tr.drawStringLeftClipped(point, 308, AdvancedColour(Colour::black).outline(), format, args);
+                    tr.drawString(point, AdvancedColour(Colour::black).outline(),  format, args , { .wrap = Gfx::TextWrapMode::clip, .width = 308 });
                 }
 
                 yPos += self.rowHeight - 2;

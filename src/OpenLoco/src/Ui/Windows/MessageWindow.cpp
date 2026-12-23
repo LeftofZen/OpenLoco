@@ -259,7 +259,7 @@ namespace OpenLoco::Ui::Windows::MessageWindow
                     args.push(message->date);
 
                     auto point = Point(0, height);
-                    tr.drawStringLeft(point, Colour::black, stringId, args);
+                    tr.drawString(point, Colour::black,  stringId, args );
                 }
                 {
                     auto args = FormatArguments();
@@ -267,7 +267,7 @@ namespace OpenLoco::Ui::Windows::MessageWindow
 
                     auto width = self.widgets[widx::scrollview].width() - 14;
                     auto point = Point(0, height + 6);
-                    tr.drawStringLeftWrapped(point, width, Colour::black, stringId, args);
+                    tr.drawString(point, Colour::black,  stringId, args , { .wrap = Gfx::TextWrapMode::wrap, .width = width });
                     height += messageHeight;
                 }
             }
